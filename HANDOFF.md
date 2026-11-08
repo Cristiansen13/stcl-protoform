@@ -12,10 +12,15 @@ commands that reproduce every table.
 
 ## 1. What travels, and how to reopen
 
-* **The project is not a git repository.** Run `git init` and commit before
-  copying it anywhere (`results/` is 1.0 GB and `data/` 54 MB; both must
-  travel, see below). A `.gitignore` for `results/*/decode_cache.jsonl` is not
-  advisable: the caches are what makes the chains re-runnable in minutes.
+* **The project is a git repository since 2026-11-08** (branch `main`; the
+  first commit holds rounds 0–12, the second the line-ending rules). Tracked:
+  everything but `external/`, the Python and LaTeX build files (`.gitignore`);
+  2,554 files, 133 of them models and pickles, `.git` 352 MB after packing.
+  The decode caches `results/*/decode_cache.jsonl` are tracked on purpose:
+  they are what makes the chains re-runnable in minutes. No file exceeds
+  95 MB, so the repository can be pushed to GitHub without LFS; the clone on
+  the GPU machine needs `external/` re-downloaded (next bullet) and the
+  packages of the environment bullet.
 * **Must travel**: `src/protorec` (the library), `scripts/` (every round's
   script), `tests/` (53 tests, `python -m pytest tests -q`, ~90 s), `data/`
   (every split, the re-splits `<family>_r<k>`, `latin_lexicon.json`, the
