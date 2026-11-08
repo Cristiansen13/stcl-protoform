@@ -1,0 +1,26 @@
+\begin{tabular}{llrr}
+\toprule
+Dataset & Strategy & ACC\,\% & PED \\
+\midrule
+ProtoRom & Transformer top-1 & 57.64 & 0.897 \\
+ProtoRom & CRF ensemble top-1 & 60.38 & 0.796 \\
+ProtoRom & CRF top-1 if in Transformer top-5, else Transformer & 60.91 & 0.796 \\
+ProtoRom & Transformer top-1 if in CRF candidates, else CRF & 64.28 & 0.712 \\
+ProtoRom & Majority of CRF / GRU / Transformer (tie: Transformer) & 63.70 & 0.742 \\
+ProtoRom & Oracle (any of CRF, Transformer correct) & 71.23 & 0.625 \\
+\midrule
+WikiHan & Transformer top-1 & 51.79 & 0.832 \\
+WikiHan & CRF ensemble top-1 & 38.43 & 1.177 \\
+WikiHan & CRF top-1 if in Transformer top-5, else Transformer & 49.47 & 0.864 \\
+WikiHan & Transformer top-1 if in CRF candidates, else CRF & 45.89 & 1.015 \\
+WikiHan & Majority of CRF / GRU / Transformer (tie: Transformer) & 38.72 & 1.435 \\
+WikiHan & Oracle (any of CRF, Transformer correct) & 58.08 & 0.736 \\
+\midrule
+Rom-phon (public) & Transformer top-1 & 14.56 & 2.982 \\
+Rom-phon (public) & CRF ensemble top-1 & 37.24 & 1.373 \\
+Rom-phon (public) & CRF top-1 if in Transformer top-5, else Transformer & 19.82 & 2.787 \\
+Rom-phon (public) & Transformer top-1 if in CRF candidates, else CRF & 38.25 & 1.347 \\
+Rom-phon (public) & Majority of CRF / GRU / Transformer (tie: Transformer) & 9.77 & 3.112 \\
+Rom-phon (public) & Oracle (any of CRF, Transformer correct) & 41.66 & 2.147 \\
+\bottomrule
+\end{tabular}

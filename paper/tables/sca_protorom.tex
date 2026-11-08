@@ -1,0 +1,19 @@
+\begin{tabular}{llrrrrrrr}
+\toprule
+round & features & threshold & dev B$^3$F & test B$^3$F & P & R & exact & pair F$_1$ \\
+\midrule
+4 & surface & 0.90 & 51.0 & 51.2 & 64.8 & 42.3 & 5.3 & 8.7 \\
+4 & + PMI & 0.80 & 59.1 & 59.1 & 66.7 & 53.0 & 15.7 & 20.1 \\
+4 & + CRF & 0.70 & 78.1 & 77.5 & 90.1 & 68.1 & 51.8 & 52.9 \\
+\midrule
+12 & surface & 0.85 & 51.1 & 51.3 & 61.5 & 44.0 & 5.6 & 8.7 \\
+12 & + PMI & 0.80 & 59.1 & 59.1 & 66.7 & 53.0 & 15.7 & 20.1 \\
+12 & + CRF & 0.65 & 78.2 & 77.1 & 88.0 & 68.5 & 50.5 & 52.9 \\
+12 & surface + distances & 0.70 & 54.5 & 54.0 & 58.9 & 49.9 & 9.2 & 11.9 \\
+12 & + CRF + distances & 0.65 & 78.5 & 77.6 & 89.1 & 68.7 & 50.6 & 53.2 \\
+12 & SCA distance alone & 0.80 & 82.0 & 80.9 & 91.1 & 72.9 & 51.0 & 55.3 \\
+\midrule
+7 & round-7 chain on the + CRF first stage & -- & 91.6 & 91.0 & 93.6 & 88.6 & 76.6 & 82.2 \\
+12 & round-7 chain on the SCA first stage & -- & 91.2 & 90.8 & 92.3 & 89.3 & 74.9 & 81.3 \\
+\bottomrule
+\end{tabular}

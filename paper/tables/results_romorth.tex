@@ -1,0 +1,15 @@
+\begin{tabular}{lrrrrr}
+\toprule
+System & ACC\,\% $\uparrow$ & PED $\downarrow$ & NED $\downarrow$ & BCFS $\uparrow$ & Cov@5 \\
+\midrule
+Copy Italian & 1.75 & 4.466 & 0.519 & 0.509 & -- \\
+MSA majority & 1.20 & 3.288 & 0.388 & 0.652 & -- \\
+$k$-NN & 0.18 & 3.706 & 0.441 & 0.439 & 0.3 \\
+LogReg ensemble & 42.12 & 1.121 & 0.143 & 0.799 & 51.3 \\
+CRF ensemble & \textbf{44.61} & 1.088 & 0.140 & 0.804 & 55.7 \\
+Transformer & 21.84 & 2.172 & 0.258 & 0.648 & 41.8 \\
+\midrule
+\emph{GRU \citep{meloni2021ab}, public subset \citep{kim2023transformed}} & 38.89 & 1.319 & 0.150 & 0.774 & -- \\
+\emph{Transformer \citep{kim2023transformed}, public subset} & 45.53 & 1.162 & 0.134 & 0.799 & -- \\
+\bottomrule
+\end{tabular}

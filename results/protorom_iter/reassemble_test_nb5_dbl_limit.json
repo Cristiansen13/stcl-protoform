@@ -1,0 +1,123 @@
+{
+ "start": "round4",
+ "agree": 0.2,
+ "nbest": 5,
+ "doublets": true,
+ "surface": 0.6,
+ "iterations": [
+  {
+   "iteration": 0,
+   "threshold": 0.7,
+   "doublet_threshold": null,
+   "threshold_pairwise": 0.9,
+   "n_pairs": 2202,
+   "changed_sets": 0,
+   "pairwise": {
+    "n_gold_pairs": 570,
+    "n_pred_pairs": 295,
+    "precision": 91.18644067796609,
+    "recall": 47.192982456140356,
+    "f1": 62.19653179190751,
+    "candidate_recall": 93.85964912280701,
+    "n_candidates": 2202
+   },
+   "n_sets": 120,
+   "set_acc": 51.666666666666664,
+   "bcubed_f": 72.81232287596126,
+   "bcubed_p": 90.71428571428571,
+   "bcubed_r": 60.811507936507915,
+   "exact_sets": 16.176470588235293,
+   "mixed_sets_pct": 18.333333333333332,
+   "n_words": 280,
+   "word_acc": 64.28571428571429,
+   "by_kind": {
+    "mixed": {
+     "n": 56,
+     "acc": 28.571428571428573
+    },
+    "partial": {
+     "n": 159,
+     "acc": 62.264150943396224
+    },
+    "pure": {
+     "n": 224,
+     "acc": 73.21428571428571
+    },
+    "complete": {
+     "n": 65,
+     "acc": 100.0
+    }
+   }
+  },
+  {
+   "iteration": 1,
+   "threshold": 0.15,
+   "doublet_threshold": 0.5,
+   "threshold_pairwise": 0.25,
+   "n_pairs": 2730,
+   "changed_sets": 62,
+   "candidates": {
+    "n_candidates": 2730,
+    "n_same_language": 514,
+    "gold_cross": 549,
+    "gold_same": 21,
+    "recall_cross": 97.44990892531877,
+    "recall_same": 85.71428571428571,
+    "recall_all": 97.01754385964912
+   },
+   "n_doublet_sets": 12,
+   "pairwise": {
+    "n_gold_pairs": 570,
+    "n_pred_pairs": 567,
+    "precision": 89.0652557319224,
+    "recall": 88.59649122807018,
+    "f1": 88.83025505716799,
+    "candidate_recall": 97.01754385964912,
+    "n_candidates": 2730
+   },
+   "n_sets": 75,
+   "set_acc": 65.33333333333333,
+   "bcubed_f": 93.93872085553757,
+   "bcubed_p": 96.08333333333331,
+   "bcubed_r": 91.88775510204086,
+   "exact_sets": 76.47058823529412,
+   "mixed_sets_pct": 6.666666666666667,
+   "n_words": 280,
+   "word_acc": 79.28571428571429,
+   "by_kind": {
+    "partial": {
+     "n": 57,
+     "acc": 45.6140350877193
+    },
+    "pure": {
+     "n": 257,
+     "acc": 82.49027237354086
+    },
+    "mixed": {
+     "n": 23,
+     "acc": 43.47826086956522
+    },
+    "complete": {
+     "n": 200,
+     "acc": 93.0
+    }
+   }
+  }
+ ],
+ "best_iter": 1,
+ "loop": null,
+ "ablation": null,
+ "sweep": null,
+ "config5": {
+  "tau": -10.0,
+  "merge": "ned0.2",
+  "signal": "crf"
+ },
+ "decoded_sets": 62,
+ "thresholds": [
+  0.15
+ ],
+ "doublet_thresholds": [
+  0.5
+ ]
+}

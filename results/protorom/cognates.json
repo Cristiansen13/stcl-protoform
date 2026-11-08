@@ -1,0 +1,168 @@
+{
+ "dataset": "protorom_raw",
+ "detectors": {
+  "all": {
+   "train_seconds": 260.08117747306824,
+   "threshold_pairwise": 0.9,
+   "threshold_cluster": 0.7,
+   "max_per_lang": 1,
+   "dev": {
+    "n_words": 3997,
+    "seconds": 118.48892450332642,
+    "pairwise": {
+     "n_gold_pairs": 4945,
+     "n_pred_pairs": 2369,
+     "precision": 82.27100042211903,
+     "recall": 39.41354903943377,
+     "f1": 53.295050587913586,
+     "candidate_recall": 85.82406471183013,
+     "n_candidates": 195883
+    },
+    "clustering": {
+     "p": 91.84638478859142,
+     "r": 67.90179936539705,
+     "f": 78.07957036106669,
+     "n_clusters": 2154,
+     "n_gold_sets": 1395,
+     "exact_sets": 52.473118279569896
+    }
+   },
+   "test": {
+    "n_words": 3967,
+    "seconds": 116.03364968299866,
+    "pairwise": {
+     "n_gold_pairs": 4885,
+     "n_pred_pairs": 2459,
+     "precision": 78.93452623017487,
+     "recall": 39.7338792221085,
+     "f1": 52.85947712418301,
+     "candidate_recall": 84.9539406345957,
+     "n_candidates": 196072
+    },
+    "clustering": {
+     "p": 90.07646416267546,
+     "r": 68.05668591274835,
+     "f": 77.53346628112071,
+     "n_clusters": 2091,
+     "n_gold_sets": 1396,
+     "exact_sets": 51.79083094555874
+    }
+   }
+  },
+  "nocrf": {
+   "train_seconds": 113.61138725280762,
+   "threshold_pairwise": 0.9,
+   "threshold_cluster": 0.8,
+   "max_per_lang": 1,
+   "dev": {
+    "n_words": 3997,
+    "seconds": 75.8056571483612,
+    "pairwise": {
+     "n_gold_pairs": 4945,
+     "n_pred_pairs": 10433,
+     "precision": 15.115498897728363,
+     "recall": 31.890798786653185,
+     "f1": 20.509819222265577,
+     "candidate_recall": 80.54600606673408,
+     "n_candidates": 133373
+    },
+    "clustering": {
+     "p": 67.57067800850622,
+     "r": 52.46708841154649,
+     "f": 59.068688844050214,
+     "n_clusters": 1959,
+     "n_gold_sets": 1395,
+     "exact_sets": 16.630824372759857
+    }
+   },
+   "test": {
+    "n_words": 3967,
+    "seconds": 64.55506348609924,
+    "pairwise": {
+     "n_gold_pairs": 4885,
+     "n_pred_pairs": 11121,
+     "precision": 14.486107364445644,
+     "recall": 32.97850562947799,
+     "f1": 20.129951268274397,
+     "candidate_recall": 80.59365404298875,
+     "n_candidates": 142890
+    },
+    "clustering": {
+     "p": 66.65406268380829,
+     "r": 53.00479315099893,
+     "f": 59.05095415764915,
+     "n_clusters": 1913,
+     "n_gold_sets": 1396,
+     "exact_sets": 15.687679083094556
+    }
+   }
+  },
+  "surface": {
+   "train_seconds": 87.5693428516388,
+   "threshold_pairwise": 0.9,
+   "threshold_cluster": 0.9,
+   "max_per_lang": 1,
+   "dev": {
+    "n_words": 3997,
+    "seconds": 37.0854229927063,
+    "pairwise": {
+     "n_gold_pairs": 4945,
+     "n_pred_pairs": 13424,
+     "precision": 6.503277711561382,
+     "recall": 17.654196157735086,
+     "f1": 9.50514453699167,
+     "candidate_recall": 80.54600606673408,
+     "n_candidates": 133373
+    },
+    "clustering": {
+     "p": 66.43065632557764,
+     "r": 41.36876466873895,
+     "f": 50.98643690243168,
+     "n_clusters": 2378,
+     "n_gold_sets": 1395,
+     "exact_sets": 4.444444444444445
+    }
+   },
+   "test": {
+    "n_words": 3967,
+    "seconds": 34.232731103897095,
+    "pairwise": {
+     "n_gold_pairs": 4885,
+     "n_pred_pairs": 14044,
+     "precision": 5.8957561948162915,
+     "recall": 16.949846468781985,
+     "f1": 8.748481166464156,
+     "candidate_recall": 80.59365404298875,
+     "n_candidates": 142890
+    },
+    "clustering": {
+     "p": 64.82984623140925,
+     "r": 42.29208793615083,
+     "f": 51.19006819681187,
+     "n_clusters": 2279,
+     "n_gold_sets": 1396,
+     "exact_sets": 5.300859598853868
+    }
+   }
+  }
+ },
+ "auto_sets": {
+  "n": 2091,
+  "pure": 1759
+ },
+ "end_to_end": {
+  "n_words": 3967,
+  "word_acc_gold_sets": 80.31023803521916,
+  "word_acc_auto_sets": 66.97756491051172,
+  "word_acc_auto_by_purity": {
+   "False": {
+    "n": 822,
+    "acc": 29.683698296836983
+   },
+   "True": {
+    "n": 3145,
+    "acc": 76.72496025437202
+   }
+  }
+ }
+}

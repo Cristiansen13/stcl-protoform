@@ -1,0 +1,81 @@
+copy_IT        dev acc  30.00 ped 1.542 | test acc  33.59 ped 1.203
+copy_FR        dev acc   0.00 ped 2.683 | test acc   1.56 ped 2.820
+copy_RO        dev acc   1.67 ped 2.508 | test acc   0.78 ped 2.539
+copy_ES        dev acc  10.83 ped 2.175 | test acc  10.16 ped 2.164
+copy_PT        dev acc  12.50 ped 1.950 | test acc   6.25 ped 2.203
+majority       dev acc  19.17 ped 1.558 | test acc  15.62 ped 1.469
+knn            dev acc   0.00 ped 3.208 | test acc   0.00 ped 3.086
+  tune w=1 c1=0.1 c2=0.1: dev acc 56.67 ped 0.725
+  tune w=2 c1=0.1 c2=0.1: dev acc 59.17 ped 0.717
+  tune w=3 c1=0.1 c2=0.1: dev acc 57.50 ped 0.767
+  tune w=2 c1=0.5 c2=0.05: dev acc 59.17 ped 0.767
+  tune w=2 c1=0.05 c2=0.5: dev acc 51.67 ped 0.842
+  CRF[IT] trained on 996 words, 99 labels, 52s
+  CRF[FR] trained on 996 words, 204 labels, 167s
+  CRF[RO] trained on 996 words, 196 labels, 161s
+  CRF[ES] trained on 996 words, 154 labels, 114s
+  CRF[PT] trained on 996 words, 161 labels, 121s
+crf            dev acc  59.17 ped 0.717 | test acc  50.78 ped 0.812
+C:\Users\User\AppData\Roaming\Python\Python313\site-packages\sklearn\linear_model\_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+  per-language CRF test acc: {'IT': 47.7, 'FR': 33.6, 'RO': 36.7, 'ES': 33.6, 'PT': 34.4}
+  LogReg[IT] trained on 6875 positions, 99 labels, 75s
+C:\Users\User\AppData\Roaming\Python\Python313\site-packages\sklearn\linear_model\_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+  LogReg[FR] trained on 6340 positions, 204 labels, 187s
+C:\Users\User\AppData\Roaming\Python\Python313\site-packages\sklearn\linear_model\_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+  LogReg[RO] trained on 5770 positions, 196 labels, 164s
+C:\Users\User\AppData\Roaming\Python\Python313\site-packages\sklearn\linear_model\_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+  LogReg[ES] trained on 6319 positions, 154 labels, 117s
+C:\Users\User\AppData\Roaming\Python\Python313\site-packages\sklearn\linear_model\_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+  LogReg[PT] trained on 6218 positions, 161 labels, 119s
+logreg         dev acc  57.50 ped 0.758 | test acc  53.91 ped 0.711
+saved results\protorom_all5\classic\metrics.json
+[22:43:54] tuned CRF config: window=2 c1=0.1 c2=0.1
+[22:43:54] classic on protorom
+copy_IT        dev acc  19.52 ped 1.750 | test acc  17.97 ped 1.796
+copy_FR        dev acc  13.59 ped 2.005 | test acc  13.38 ped 2.023
+copy_RO        dev acc  14.27 ped 1.959 | test acc  12.96 ped 1.975
+copy_ES        dev acc  12.43 ped 2.033 | test acc  11.12 ped 2.004
+copy_PT        dev acc   6.82 ped 2.427 | test acc   4.90 ped 2.491
+majority       dev acc  13.12 ped 1.908 | test acc  11.85 ped 1.953
+knn            dev acc   0.00 ped 3.081 | test acc   0.00 ped 2.921
+  CRF[IT] trained on 10509 words, 279 labels, 8675s

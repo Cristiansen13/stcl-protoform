@@ -1,0 +1,18 @@
+\begin{tabular}{lrrrrr}
+\toprule
+System & ACC\,\% $\uparrow$ & PED $\downarrow$ & NED $\downarrow$ & BCFS $\uparrow$ & Cov@5 \\
+\midrule
+Copy Italian & 17.97 & 1.796 & 0.245 & 0.714 & -- \\
+MSA majority & 11.85 & 1.953 & 0.269 & 0.694 & -- \\
+$k$-NN & 0.00 & 2.921 & 0.393 & 0.511 & 0.0 \\
+LogReg ensemble & 55.69 & 0.865 & 0.126 & 0.835 & 66.5 \\
+CRF ensemble & 60.38 & 0.796 & 0.121 & 0.849 & 71.0 \\
+GRU seq2seq & \textbf{60.54} & 0.785 & 0.117 & 0.851 & 76.4 \\
+Transformer & 50.32 & 1.086 & 0.151 & 0.799 & 71.8 \\
+Transformer + PanPhon & 44.84 & 1.254 & 0.169 & 0.773 & 65.8 \\
+Transformer, 2nd stage (continued training) & 57.64 & 0.897 & 0.129 & 0.833 & 76.7 \\
+\midrule
+\emph{Transformer \citep{dinu2024verba} (their split)} & 73.10 & 0.510 & 0.080 & -- & -- \\
+\emph{Flan-T5 \citep{dinu2024verba} (their split)} & 65.50 & 0.730 & 0.090 & -- & -- \\
+\bottomrule
+\end{tabular}

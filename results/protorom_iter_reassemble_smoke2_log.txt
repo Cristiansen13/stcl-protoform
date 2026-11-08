@@ -1,0 +1,22 @@
+re-ranking 60 round-0 reconstructions from predictions_dev_tta.jsonl...
+== dev, start round4: it 0: 60 sets (0 new), pairs 1155 (P 96.1 R 54.9 F1 69.9 at 0.9; clustering at 0.7), B3F 78.1 (P 91.2 R 68.4), exact 31.6%, mixed 21.7%, set acc 60.0, word acc 65.03 (mixed 23.3, partial 80.8, complete 66.7)
+  it 1: 1157 candidate pairs (334 positive), features in 0s
+    ablation [round-4 probability]: thr 0.2, pairwise F1 71.1 (P 70.4 R 71.8 at 0.35), B3F 84.6 (P 93.7 R 77.1), exact 47.4%
+    ablation [+ agreement of the set reconstructions]: thr 0.1, pairwise F1 74.0 (P 85.9 R 65.1 at 0.7), B3F 81.2 (P 92.6 R 72.3), exact 42.1%
+    ablation [+ derivability of each reflex from the other set]: thr 0.5, pairwise F1 92.0 (P 94.6 R 89.6 at 0.1), B3F 88.9 (P 98.6 R 81.0), exact 63.2%
+    ablation [+ the current sets (all features)]: thr 0.3, pairwise F1 91.9 (P 94.9 R 89.0 at 0.2), B3F 88.4 (P 97.6 R 80.8), exact 63.2%
+  decoded 31 sets in 31s (total 31)
+  it 1: 49 sets (31 new), pairs 1157 (P 94.9 R 89.0 F1 91.9 at 0.2; clustering at 0.3), B3F 88.4 (P 97.6 R 80.8), exact 63.2%, mixed 6.1%, set acc 67.3, word acc 71.78 (mixed 44.4, partial 70.8, complete 74.5)  [46s]
+  it 2: 1155 candidate pairs (334 positive), features in 0s
+  decoded 5 sets in 2s (total 36)
+  it 2: 48 sets (6 new), pairs 1155 (P 94.4 R 85.4 F1 89.6 at 0.1; clustering at 0.1), B3F 89.0 (P 97.6 R 81.8), exact 65.8%, mixed 6.2%, set acc 66.7, word acc 70.55 (mixed 44.4, partial 74.4, complete 71.2)  [5s]
+  it 3: 1155 candidate pairs (334 positive), features in 0s
+  it 3: 49 sets (2 new), pairs 1155 (P 93.6 R 82.8 F1 87.9 at 0.4; clustering at 0.3), B3F 88.4 (P 97.6 R 80.8), exact 63.2%, mixed 6.1%, set acc 65.3, word acc 70.55 (mixed 44.4, partial 66.7, complete 74.5)  [2s]
+  best iteration on dev: 1 (word acc 71.78)
+dev done: 36 sets decoded beyond the cache; thresholds [0.3, 0.1, 0.3], 1 model(s) kept for the test
+re-ranking 60 round-0 reconstructions from predictions_test_tta.jsonl...
+== test, start round4: it 0: 60 sets (0 new), pairs 701 (P 90.2 R 42.0 F1 57.3 at 0.9; clustering at 0.7), B3F 70.7 (P 88.0 R 59.2), exact 13.9%, mixed 25.0%, set acc 48.3, word acc 58.57 (mixed 16.7, partial 62.2, complete 100.0)
+  it 1: 702 candidate pairs (258 positive), features in 0s
+  decoded 37 sets in 23s (total 37)
+  it 1: 50 sets (37 new), pairs 702 (P 89.2 R 79.2 F1 83.9 at 0.2; clustering at 0.3), B3F 87.9 (P 98.1 R 79.6), exact 58.3%, mixed 4.0%, set acc 52.0, word acc 70.71 (mixed 33.3, partial 31.5, complete 100.0)  [23s]
+test done: 37 sets decoded beyond the cache

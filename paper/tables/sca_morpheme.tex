@@ -1,0 +1,23 @@
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & \multicolumn{5}{c}{Burmish} & \multicolumn{3}{c}{Karen} \\
+\cmidrule(lr){2-6}\cmidrule(lr){7-9}
+system & B$^3$F & exact & pair F$_1$ & morph.\ right & words right & B$^3$F & exact & words right \\
+\midrule
+first stage, surface & 69.1 (4.1) & 0.0 & 13.5 & -- & -- & 62.2 (2.1) & 10.6 & -- \\
+first stage, + PMI & 70.5 (1.1) & 5.2 & 32.6 & -- & -- & 85.4 (6.6) & 45.0 & -- \\
+first stage, + CRF & 72.8 (1.8) & 5.2 & 33.2 & -- & -- & 76.5 (3.9) & 28.9 & -- \\
+first stage, surface + distances & 67.4 (2.3) & 2.2 & 27.6 & -- & -- & 84.1 (2.0) & 43.3 & -- \\
+first stage, + CRF + distances & 72.4 (1.7) & 4.4 & 34.3 & -- & -- & 78.9 (4.2) & 31.7 & -- \\
+first stage, SCA distance alone & 68.5 (2.3) & 5.2 & 37.7 & -- & -- & 68.8 (1.9) & 18.3 & -- \\
+first stage, LexStat distance alone & 71.4 (3.1) & 5.9 & 35.5 & -- & -- & 84.9 (2.9) & 45.6 & -- \\
+\midrule
+round 10 & 79.9 (1.9) & 15.6 & 52.9 & 44.6 (9.5) & 44.2 (10.1) & 97.2 (0.7) & 87.2 & 45.5 (10.6) \\
+Partial, LexStat + merge (round 11) & 73.8 (0.6) & 13.3 & 44.8 & 37.5 (6.5) & 38.4 (5.9) & 98.2 (0.8) & 92.2 & 45.5 (10.4) \\
+Partial, LexStat + Infomap (round 11) & 73.4 (2.6) & 12.6 & 42.0 & 39.9 (3.9) & 40.5 (3.4) & 98.4 (0.6) & 93.9 & 45.7 (10.7) \\
+round 12, chosen first stage, distances in both stages & 79.2 (2.1) & 16.3 & 52.4 & 44.7 (8.5) & 44.1 (8.3) & 98.1 (0.6) & 91.7 & 45.6 (10.8) \\
+round 12, SCA distance as the first stage & 79.0 (1.1) & 19.3 & 54.4 & 46.1 (10.0) & 45.7 (9.6) & 97.9 (0.4) & 91.1 & 45.1 (11.3) \\
+round 12, SCA first stage, round-8 probability in the second & 78.3 (1.4) & 17.8 & 55.6 & 45.5 (11.6) & 45.4 (10.5) & 97.9 (0.6) & 91.7 & 45.3 (11.0) \\
+gold groups & -- & -- & -- & 51.8 (12.1) & 52.8 (11.4) & -- & -- & 46.1 (10.3) \\
+\bottomrule
+\end{tabular}

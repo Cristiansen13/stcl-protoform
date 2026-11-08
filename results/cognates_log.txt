@@ -1,0 +1,137 @@
+cognate detector [all]: 38700 positive and 66815 negative pairs, 31688 words
+[all] dev: pairwise F1 53.3 (P 82.3 R 39.4, candidate recall 85.8); clustering B3 F 78.1 (P 91.8 R 67.9), 2154 clusters for 1395 groups, exact 52.5% (threshold 0.7, max 1 per language)
+[all] test: pairwise F1 52.9 (P 78.9 R 39.7, candidate recall 85.0); clustering B3 F 77.5 (P 90.1 R 68.1), 2091 clusters for 1396 groups, exact 51.8% (threshold 0.7, max 1 per language)
+cognate detector [nocrf]: 38700 positive and 66631 negative pairs, 31688 words
+[nocrf] dev: pairwise F1 20.5 (P 15.1 R 31.9, candidate recall 80.5); clustering B3 F 59.1 (P 67.6 R 52.5), 1959 clusters for 1395 groups, exact 16.6% (threshold 0.8, max 1 per language)
+[nocrf] test: pairwise F1 20.1 (P 14.5 R 33.0, candidate recall 80.6); clustering B3 F 59.1 (P 66.7 R 53.0), 1913 clusters for 1396 groups, exact 15.7% (threshold 0.8, max 1 per language)
+cognate detector [surface]: 38700 positive and 66631 negative pairs, 31688 words
+[surface] dev: pairwise F1 9.5 (P 6.5 R 17.7, candidate recall 80.5); clustering B3 F 51.0 (P 66.4 R 41.4), 2378 clusters for 1395 groups, exact 4.4% (threshold 0.9, max 1 per language)
+[surface] test: pairwise F1 8.7 (P 5.9 R 16.9, candidate recall 80.6); clustering B3 F 51.2 (P 64.8 R 42.3), 2279 clusters for 1396 groups, exact 5.3% (threshold 0.9, max 1 per language)
+test {'n': 2091, 'acc': 52.7021, 'ped': 1.1645, 'ned': 0.1773, 'bcfs': 0.7862, 'cov@5': 70.8752, 'cov@10': 71.9751, 'decode_seconds': 3706.5083}
+lexicon: 164,192 forms
+scoring dev candidates with the CRFs...
+  scored 500/1906
+  scored 1000/1906
+  scored 1500/1906
+lambda=0    mu=0    dev acc 76.50 ped 0.438
+lambda=0.1  mu=0    dev acc 77.39 ped 0.418
+lambda=0.2  mu=0    dev acc 77.75 ped 0.406
+lambda=0.3  mu=0    dev acc 77.44 ped 0.407
+lambda=0.5  mu=0    dev acc 77.28 ped 0.405
+lambda=0.7  mu=0    dev acc 76.92 ped 0.410
+lambda=1    mu=0    dev acc 76.55 ped 0.411
+lambda=1.5  mu=0    dev acc 75.66 ped 0.416
+lambda=2    mu=0    dev acc 75.45 ped 0.419
+lambda=3    mu=0    dev acc 75.08 ped 0.419
+lambda=0    mu=0.5  dev acc 77.70 ped 0.421
+lambda=0.1  mu=0.5  dev acc 78.86 ped 0.401
+lambda=0.2  mu=0.5  dev acc 78.91 ped 0.393
+lambda=0.3  mu=0.5  dev acc 78.28 ped 0.397
+lambda=0.5  mu=0.5  dev acc 77.96 ped 0.397
+lambda=0.7  mu=0.5  dev acc 77.39 ped 0.404
+lambda=1    mu=0.5  dev acc 77.02 ped 0.406
+lambda=1.5  mu=0.5  dev acc 76.60 ped 0.406
+lambda=2    mu=0.5  dev acc 75.81 ped 0.414
+lambda=3    mu=0.5  dev acc 75.39 ped 0.415
+lambda=0    mu=1    dev acc 79.01 ped 0.402
+lambda=0.1  mu=1    dev acc 79.49 ped 0.384
+lambda=0.2  mu=1    dev acc 79.49 ped 0.389
+lambda=0.3  mu=1    dev acc 78.96 ped 0.390
+lambda=0.5  mu=1    dev acc 78.28 ped 0.393
+lambda=0.7  mu=1    dev acc 77.60 ped 0.401
+lambda=1    mu=1    dev acc 77.23 ped 0.399
+lambda=1.5  mu=1    dev acc 76.92 ped 0.402
+lambda=2    mu=1    dev acc 76.18 ped 0.411
+lambda=3    mu=1    dev acc 75.55 ped 0.413
+lambda=0    mu=2    dev acc 81.22 ped 0.384
+lambda=0.1  mu=2    dev acc 80.64 ped 0.374
+lambda=0.2  mu=2    dev acc 80.38 ped 0.374
+lambda=0.3  mu=2    dev acc 80.22 ped 0.370
+lambda=0.5  mu=2    dev acc 79.22 ped 0.384
+lambda=0.7  mu=2    dev acc 78.59 ped 0.390
+lambda=1    mu=2    dev acc 78.02 ped 0.391
+lambda=1.5  mu=2    dev acc 77.39 ped 0.398
+lambda=2    mu=2    dev acc 76.86 ped 0.401
+lambda=3    mu=2    dev acc 75.97 ped 0.412
+lambda=0    mu=4    dev acc 80.90 ped 0.399
+lambda=0.1  mu=4    dev acc 81.90 ped 0.368
+lambda=0.2  mu=4    dev acc 81.69 ped 0.361
+lambda=0.3  mu=4    dev acc 81.32 ped 0.353
+lambda=0.5  mu=4    dev acc 80.64 ped 0.359
+lambda=0.7  mu=4    dev acc 79.96 ped 0.367
+lambda=1    mu=4    dev acc 79.28 ped 0.369
+lambda=1.5  mu=4    dev acc 78.33 ped 0.380
+lambda=2    mu=4    dev acc 77.75 ped 0.391
+lambda=3    mu=4    dev acc 76.76 ped 0.402
+lambda=0    mu=6    dev acc 81.16 ped 0.401
+lambda=0.1  mu=6    dev acc 81.74 ped 0.372
+lambda=0.2  mu=6    dev acc 82.11 ped 0.355
+lambda=0.3  mu=6    dev acc 82.00 ped 0.345
+lambda=0.5  mu=6    dev acc 81.64 ped 0.346
+lambda=0.7  mu=6    dev acc 80.80 ped 0.354
+lambda=1    mu=6    dev acc 79.96 ped 0.360
+lambda=1.5  mu=6    dev acc 79.12 ped 0.370
+lambda=2    mu=6    dev acc 78.49 ped 0.380
+lambda=3    mu=6    dev acc 77.39 ped 0.392
+lambda=0    mu=8    dev acc 81.11 ped 0.414
+lambda=0.1  mu=8    dev acc 81.79 ped 0.383
+lambda=0.2  mu=8    dev acc 82.11 ped 0.358
+lambda=0.3  mu=8    dev acc 82.16 ped 0.344
+lambda=0.5  mu=8    dev acc 82.00 ped 0.345
+lambda=0.7  mu=8    dev acc 81.58 ped 0.343
+lambda=1    mu=8    dev acc 80.48 ped 0.355
+lambda=1.5  mu=8    dev acc 79.49 ped 0.367
+lambda=2    mu=8    dev acc 79.07 ped 0.372
+lambda=3    mu=8    dev acc 77.81 ped 0.389
+lambda=0    mu=12   dev acc 81.11 ped 0.432
+lambda=0.1  mu=12   dev acc 81.37 ped 0.410
+lambda=0.2  mu=12   dev acc 81.64 ped 0.388
+lambda=0.3  mu=12   dev acc 81.69 ped 0.361
+lambda=0.5  mu=12   dev acc 82.06 ped 0.350
+lambda=0.7  mu=12   dev acc 82.06 ped 0.344
+lambda=1    mu=12   dev acc 81.37 ped 0.348
+lambda=1.5  mu=12   dev acc 80.43 ped 0.357
+lambda=2    mu=12   dev acc 79.70 ped 0.367
+lambda=3    mu=12   dev acc 78.75 ped 0.378
+lambda=0    mu=16   dev acc 81.11 ped 0.433
+lambda=0.1  mu=16   dev acc 81.22 ped 0.428
+lambda=0.2  mu=16   dev acc 81.43 ped 0.403
+lambda=0.3  mu=16   dev acc 81.32 ped 0.393
+lambda=0.5  mu=16   dev acc 81.53 ped 0.364
+lambda=0.7  mu=16   dev acc 81.64 ped 0.360
+lambda=1    mu=16   dev acc 81.69 ped 0.349
+lambda=1.5  mu=16   dev acc 81.06 ped 0.351
+lambda=2    mu=16   dev acc 80.43 ped 0.359
+lambda=3    mu=16   dev acc 79.28 ped 0.374
+lambda=0    mu=32   dev acc 81.11 ped 0.433
+lambda=0.1  mu=32   dev acc 81.22 ped 0.428
+lambda=0.2  mu=32   dev acc 81.27 ped 0.420
+lambda=0.3  mu=32   dev acc 81.06 ped 0.419
+lambda=0.5  mu=32   dev acc 80.90 ped 0.411
+lambda=0.7  mu=32   dev acc 80.59 ped 0.405
+lambda=1    mu=32   dev acc 80.69 ped 0.384
+lambda=1.5  mu=32   dev acc 80.85 ped 0.370
+lambda=2    mu=32   dev acc 81.16 ped 0.360
+lambda=3    mu=32   dev acc 80.64 ped 0.360
+scoring test candidates with the CRFs...
+  scored 500/2091
+  scored 1000/2091
+  scored 1500/2091
+  scored 2000/2091
+TEST: base acc 52.70 -> CRF only (lambda=0.2) acc 53.75 -> CRF + lexicon (lambda=0.3, mu=8) acc 63.03 ped 0.954
+wrote 2091 assembled test sets to C:\Users\User\Uni\STCL\data\protorom_auto
+end-to-end: {
+ "n_words": 3967,
+ "word_acc_gold_sets": 80.31023803521916,
+ "word_acc_auto_sets": 66.97756491051172,
+ "word_acc_auto_by_purity": {
+  "False": {
+   "n": 822,
+   "acc": 29.683698296836983
+  },
+  "True": {
+   "n": 3145,
+   "acc": 76.72496025437202
+  }
+ }
+}

@@ -1,0 +1,18 @@
+\begin{tabular}{lrrrrrr}
+\toprule
+System & ACC\,\% $\uparrow$ & PED $\downarrow$ & NED $\downarrow$ & BCFS $\uparrow$ & FER $\downarrow$ & Cov@5 \\
+\midrule
+Copy Italian & 0.18 & 5.998 & 0.686 & 0.452 & 0.3512 & -- \\
+MSA majority & 0.18 & 5.681 & 0.649 & 0.476 & 0.2133 & -- \\
+$k$-NN & 0.18 & 3.798 & 0.452 & 0.429 & 0.1752 & 0.2 \\
+LogReg ensemble & 31.71 & 1.478 & 0.183 & 0.747 & 0.0770 & 41.3 \\
+CRF ensemble & 37.24 & 1.373 & 0.171 & 0.762 & 0.0732 & 47.8 \\
+GRU seq2seq & 34.19 & 1.376 & 0.169 & 0.763 & 0.0602 & 59.4 \\
+GRU + PanPhon & \textbf{38.34} & 1.304 & 0.161 & 0.771 & 0.0563 & 60.5 \\
+Transformer & 12.26 & 3.174 & 0.366 & 0.521 & 0.1734 & 24.1 \\
+Transformer, 2nd stage (continued training) & 14.56 & 2.982 & 0.346 & 0.546 & 0.1562 & 27.9 \\
+\midrule
+\emph{GRU \citep{meloni2021ab}, public subset \citep{kim2023transformed}} & 36.68 & 1.458 & 0.181 & 0.744 & 0.0592 & -- \\
+\emph{Transformer \citep{kim2023transformed}, public subset} & 41.38 & 1.252 & 0.157 & 0.779 & 0.0550 & -- \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,125 @@
+[00:23:23] --dataset protorom --task categorise --model qwen2.5:7b --preds results/protorom/transformer_s0/predictions_test.jsonl --n 100 --prompt naive
+[00:24:40] categorise_qwen2.5-7b_transformer_s0: 20/100
+[00:34:07] categorise_qwen2.5-7b_transformer_s0: 30/100
+[00:43:37] categorise_qwen2.5-7b_transformer_s0: 40/100
+[00:53:02] categorise_qwen2.5-7b_transformer_s0: 50/100
+[01:02:26] categorise_qwen2.5-7b_transformer_s0: 60/100
+[01:11:55] categorise_qwen2.5-7b_transformer_s0: 70/100
+[01:21:28] categorise_qwen2.5-7b_transformer_s0: 80/100
+[01:31:17] categorise_qwen2.5-7b_transformer_s0: 90/100
+[01:41:08] categorise_qwen2.5-7b_transformer_s0: 100/100
+categorise_qwen2.5-7b_transformer_s0 {
+ "n": 100,
+ "llm_categories": {
+  "ending": 82,
+  "vowel": 18
+ },
+ "rule_categories": {
+  "consonant": 13,
+  "ending": 21,
+  "morphology": 6,
+  "other": 39,
+  "vowel": 18,
+  "cluster": 3
+ },
+ "acceptable_pct": 100.0,
+ "agreement_pct": 23.0,
+ "model": "qwen2.5:7b",
+ "prompt": "naive"
+}
+[01:41:09] --dataset protorom --task categorise --model qwen2.5:7b --preds results/protorom/transformer_s0/predictions_test.jsonl --n 100 --prompt diff
+[01:53:12] categorise_qwen2.5-7b_transformer_s0_diff: 10/100
+[02:03:42] categorise_qwen2.5-7b_transformer_s0_diff: 20/100
+[02:13:58] categorise_qwen2.5-7b_transformer_s0_diff: 30/100
+[02:23:59] categorise_qwen2.5-7b_transformer_s0_diff: 40/100
+[02:34:06] categorise_qwen2.5-7b_transformer_s0_diff: 50/100
+[02:44:53] categorise_qwen2.5-7b_transformer_s0_diff: 60/100
+[02:56:11] categorise_qwen2.5-7b_transformer_s0_diff: 70/100
+[03:05:28] categorise_qwen2.5-7b_transformer_s0_diff: 80/100
+[03:14:36] categorise_qwen2.5-7b_transformer_s0_diff: 90/100
+[03:23:17] categorise_qwen2.5-7b_transformer_s0_diff: 100/100
+categorise_qwen2.5-7b_transformer_s0_diff {
+ "n": 100,
+ "llm_categories": {
+  "consonant": 38,
+  "ending": 19,
+  "vowel": 37,
+  "other": 6
+ },
+ "rule_categories": {
+  "consonant": 13,
+  "ending": 21,
+  "morphology": 6,
+  "other": 39,
+  "vowel": 18,
+  "cluster": 3
+ },
+ "acceptable_pct": 13.0,
+ "agreement_pct": 36.0,
+ "model": "qwen2.5:7b",
+ "prompt": "diff"
+}
+[03:23:18] --dataset protorom --task rerank --model qwen2.5:7b --preds results/protorom/transformer_s0/predictions_test.jsonl --n 100
+[03:26:12] rerank_qwen2.5-7b_transformer_s0: 10/100
+[03:29:04] rerank_qwen2.5-7b_transformer_s0: 20/100
+[03:31:58] rerank_qwen2.5-7b_transformer_s0: 30/100
+[03:34:47] rerank_qwen2.5-7b_transformer_s0: 40/100
+[03:37:37] rerank_qwen2.5-7b_transformer_s0: 50/100
+[03:40:26] rerank_qwen2.5-7b_transformer_s0: 60/100
+[03:43:20] rerank_qwen2.5-7b_transformer_s0: 70/100
+[03:46:21] rerank_qwen2.5-7b_transformer_s0: 80/100
+[03:49:28] rerank_qwen2.5-7b_transformer_s0: 90/100
+[03:52:37] rerank_qwen2.5-7b_transformer_s0: 100/100
+rerank_qwen2.5-7b_transformer_s0 {
+ "model_top1": {
+  "n": 100,
+  "acc": 44.0,
+  "ped": 1.39,
+  "ned": 0.19960725385725386,
+  "bcfs": 0.7542275035796783
+ },
+ "llm_rerank": {
+  "n": 100,
+  "acc": 49.0,
+  "ped": 1.12,
+  "ned": 0.16436000111000112,
+  "bcfs": 0.7980914616133966
+ },
+ "oracle_acc": 66.0,
+ "changed": 38,
+ "n": 100,
+ "model": "qwen2.5:7b"
+}
+[03:52:50] --dataset wikihan --task reconstruct --model qwen2.5:7b --mode retrieval --k 8 --n 40
+[03:53:40] reconstruct_qwen2.5-7b_retrievalk8: 20/40 acc so far 55.0% (42s/item)
+[04:01:28] reconstruct_qwen2.5-7b_retrievalk8: 30/40 acc so far 43.3% (50s/item)
+[04:10:40] reconstruct_qwen2.5-7b_retrievalk8: 40/40 acc so far 37.5% (58s/item)
+reconstruct_qwen2.5-7b_retrievalk8 {'n': 40, 'acc': 37.5, 'ped': 1.025, 'ned': 0.24500000000000002, 'bcfs': 0.7289974146605696, 'fer': 0.07201443569553805, 'seconds_per_item': 78.67088684439659}
+[04:11:43] --dataset wikihan --task rerank --model qwen2.5:7b --preds results/wikihan/transformer_s0/predictions_test.jsonl --n 40
+[04:18:45] rerank_qwen2.5-7b_transformer_s0: 10/40
+[04:25:30] rerank_qwen2.5-7b_transformer_s0: 20/40
+[04:31:19] rerank_qwen2.5-7b_transformer_s0: 30/40
+[04:37:55] rerank_qwen2.5-7b_transformer_s0: 40/40
+rerank_qwen2.5-7b_transformer_s0 {
+ "model_top1": {
+  "n": 40,
+  "acc": 52.5,
+  "ped": 0.75,
+  "ned": 0.17791666666666667,
+  "bcfs": 0.7907539962432457,
+  "fer": 0.06364829396325458
+ },
+ "llm_rerank": {
+  "n": 40,
+  "acc": 42.5,
+  "ped": 0.875,
+  "ned": 0.20541666666666666,
+  "bcfs": 0.7644103477997889,
+  "fer": 0.08546587926509186
+ },
+ "oracle_acc": 90.0,
+ "changed": 12,
+ "n": 40,
+ "model": "qwen2.5:7b"
+}
+[04:38:13] chain3 done

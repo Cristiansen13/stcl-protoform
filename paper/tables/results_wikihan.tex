@@ -1,0 +1,19 @@
+\begin{tabular}{lrrrrrr}
+\toprule
+System & ACC\,\% $\uparrow$ & PED $\downarrow$ & NED $\downarrow$ & BCFS $\uparrow$ & FER $\downarrow$ & Cov@5 \\
+\midrule
+Copy Hakka & 0.00 & 3.299 & 0.770 & 0.344 & 0.2027 & -- \\
+MSA majority & 0.00 & 3.305 & 0.770 & 0.351 & 0.2286 & -- \\
+$k$-NN & 39.21 & 1.120 & 0.265 & 0.623 & 0.0968 & 56.5 \\
+LogReg ensemble & 38.53 & 1.134 & 0.264 & 0.625 & 0.1136 & 55.5 \\
+CRF ensemble & 38.43 & 1.177 & 0.276 & 0.613 & 0.1219 & 53.5 \\
+GRU seq2seq & \textbf{54.40} & 0.767 & 0.180 & 0.734 & 0.0721 & 81.3 \\
+GRU + PanPhon & \textbf{54.40} & 0.743 & 0.175 & 0.743 & 0.0673 & 81.5 \\
+Transformer & 51.79 & 0.832 & 0.194 & 0.709 & 0.0738 & 79.6 \\
+Transformer + PanPhon & 52.18 & 0.801 & 0.190 & 0.722 & 0.0699 & 79.8 \\
+\midrule
+\emph{GRU \citep{meloni2021ab}, as run by \citet{lu2024reflex}} & 55.58 & 0.736 & 0.172 & 0.743 & 0.0686 & -- \\
+\emph{Transformer \citep{kim2023transformed}, as run by \citet{lu2024reflex}} & 54.62 & 0.745 & 0.175 & 0.739 & 0.0696 & -- \\
+\emph{GRU-BS + Transformer reranker \citep{lu2024reflex}} & 57.26 & 0.703 & 0.165 & 0.752 & 0.0658 & -- \\
+\bottomrule
+\end{tabular}

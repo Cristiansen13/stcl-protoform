@@ -1,0 +1,153 @@
+$ C:\Python313\python.exe -X utf8 scripts/run_classic.py --dataset purus_r0 --skip knn,logreg
+copy_Apurina   dev acc  30.00 ped 1.250 | test acc  30.00 ped 1.400
+copy_Inapari   dev acc  20.00 ped 1.250 | test acc  30.00 ped 1.350
+copy_Yine      dev acc  20.00 ped 1.650 | test acc  15.00 ped 1.850
+majority       dev acc  35.00 ped 0.950 | test acc  35.00 ped 1.200
+  CRF[Apurina] trained on 92 words, 30 labels, 1s
+  CRF[Inapari] trained on 149 words, 28 labels, 1s
+  CRF[Yine] trained on 150 words, 53 labels, 2s
+crf            dev acc  50.00 ped 0.850 | test acc  60.00 ped 0.850
+  per-language CRF test acc: {'Apurina': 78.6, 'Inapari': 41.2, 'Yine': 40.0}
+saved results\purus_r0\classic\metrics.json
+[exit 0]
+$ C:\Python313\python.exe -X utf8 -m protorec.train --model gru --out results/purus_r0/gru_s0 --hidden 128 --d_model 128 --layers 1 --dropout 0.3 --lr 2e-3 --dataset purus_r0 --epochs 80 --patience 15 --batch 16 --beam 5 --augment 0.3 --seed 0
+gru on purus_r0: 473,004 params, vocab 44, train 159, dev 20, test 20
+ep   1 loss 3.6606 dev acc 0.00 ped 3.4500 lr 1.0e-03 15s *
+ep   2 loss 2.8286 dev acc 5.00 ped 2.9500 lr 2.0e-03 1s *
+ep   3 loss 2.4610 dev acc 0.00 ped 3.0500 lr 1.6e-03 1s
+ep   4 loss 2.2336 dev acc 5.00 ped 2.9500 lr 1.4e-03 1s
+ep   5 loss 1.9661 dev acc 0.00 ped 2.8000 lr 1.3e-03 1s *
+ep   6 loss 1.8074 dev acc 0.00 ped 2.6000 lr 1.2e-03 1s *
+ep   7 loss 1.6783 dev acc 0.00 ped 2.7500 lr 1.1e-03 1s
+ep   8 loss 1.5839 dev acc 0.00 ped 2.3000 lr 1.0e-03 1s *
+ep   9 loss 1.5005 dev acc 0.00 ped 2.1500 lr 9.4e-04 1s *
+ep  10 loss 1.3852 dev acc 0.00 ped 2.0500 lr 8.9e-04 1s *
+ep  11 loss 1.3112 dev acc 0.00 ped 2.1500 lr 8.5e-04 1s
+ep  12 loss 1.2310 dev acc 5.00 ped 1.8000 lr 8.2e-04 1s *
+ep  13 loss 1.1201 dev acc 10.00 ped 1.7500 lr 7.8e-04 1s *
+ep  14 loss 1.0326 dev acc 10.00 ped 1.8000 lr 7.6e-04 1s
+ep  15 loss 0.9877 dev acc 15.00 ped 1.7000 lr 7.3e-04 1s *
+ep  16 loss 0.9779 dev acc 15.00 ped 1.7500 lr 7.1e-04 1s
+ep  17 loss 0.9168 dev acc 20.00 ped 1.4000 lr 6.9e-04 1s *
+ep  18 loss 0.8497 dev acc 20.00 ped 1.6500 lr 6.7e-04 1s
+ep  19 loss 0.8419 dev acc 15.00 ped 1.4500 lr 6.5e-04 1s
+ep  20 loss 0.7466 dev acc 15.00 ped 1.3000 lr 6.3e-04 1s *
+ep  21 loss 0.7222 dev acc 25.00 ped 1.3500 lr 6.2e-04 1s
+ep  22 loss 0.6961 dev acc 25.00 ped 1.3000 lr 6.0e-04 1s *
+ep  23 loss 0.6672 dev acc 25.00 ped 1.3000 lr 5.9e-04 1s
+ep  24 loss 0.6809 dev acc 20.00 ped 1.3000 lr 5.8e-04 1s
+ep  25 loss 0.6849 dev acc 35.00 ped 1.2000 lr 5.7e-04 1s *
+ep  26 loss 0.5962 dev acc 30.00 ped 1.0500 lr 5.5e-04 1s *
+ep  27 loss 0.5676 dev acc 30.00 ped 1.1500 lr 5.4e-04 1s
+ep  28 loss 0.5462 dev acc 30.00 ped 1.1500 lr 5.3e-04 1s
+ep  29 loss 0.5512 dev acc 35.00 ped 1.1000 lr 5.3e-04 1s
+ep  30 loss 0.5394 dev acc 35.00 ped 0.9500 lr 5.2e-04 1s *
+ep  31 loss 0.5301 dev acc 35.00 ped 0.9500 lr 5.1e-04 1s
+ep  32 loss 0.5159 dev acc 40.00 ped 0.8000 lr 5.0e-04 1s *
+ep  33 loss 0.5229 dev acc 30.00 ped 1.0000 lr 4.9e-04 1s
+ep  34 loss 0.4767 dev acc 40.00 ped 0.8500 lr 4.9e-04 1s
+ep  35 loss 0.4636 dev acc 35.00 ped 1.0000 lr 4.8e-04 1s
+ep  36 loss 0.4654 dev acc 40.00 ped 0.9500 lr 4.7e-04 1s
+ep  37 loss 0.4787 dev acc 45.00 ped 0.8500 lr 4.6e-04 1s
+ep  38 loss 0.4591 dev acc 45.00 ped 0.8000 lr 4.6e-04 1s *
+ep  39 loss 0.4534 dev acc 45.00 ped 0.8500 lr 4.5e-04 1s
+ep  40 loss 0.4599 dev acc 55.00 ped 0.8500 lr 4.5e-04 1s
+ep  41 loss 0.4344 dev acc 50.00 ped 0.8500 lr 4.4e-04 1s
+ep  42 loss 0.4260 dev acc 55.00 ped 0.7000 lr 4.4e-04 1s *
+ep  43 loss 0.3949 dev acc 40.00 ped 0.9500 lr 4.3e-04 1s
+ep  44 loss 0.3745 dev acc 40.00 ped 0.9500 lr 4.3e-04 1s
+ep  45 loss 0.3232 dev acc 40.00 ped 1.0500 lr 4.2e-04 1s
+ep  46 loss 0.3914 dev acc 50.00 ped 0.9000 lr 4.2e-04 1s
+ep  47 loss 0.3900 dev acc 55.00 ped 0.8500 lr 4.1e-04 1s
+ep  48 loss 0.3285 dev acc 45.00 ped 1.0000 lr 4.1e-04 1s
+ep  49 loss 0.3393 dev acc 50.00 ped 0.8000 lr 4.0e-04 1s
+ep  50 loss 0.3622 dev acc 55.00 ped 0.7500 lr 4.0e-04 1s
+ep  51 loss 0.3103 dev acc 55.00 ped 0.7000 lr 4.0e-04 1s
+ep  52 loss 0.3600 dev acc 55.00 ped 0.7000 lr 3.9e-04 1s
+ep  53 loss 0.3183 dev acc 60.00 ped 0.6000 lr 3.9e-04 1s *
+ep  54 loss 0.3241 dev acc 60.00 ped 0.7000 lr 3.8e-04 1s
+ep  55 loss 0.3053 dev acc 60.00 ped 0.6500 lr 3.8e-04 1s
+ep  56 loss 0.3169 dev acc 55.00 ped 0.7000 lr 3.8e-04 1s
+ep  57 loss 0.2803 dev acc 40.00 ped 1.0500 lr 3.7e-04 1s
+ep  58 loss 0.2715 dev acc 40.00 ped 0.9500 lr 3.7e-04 1s
+ep  59 loss 0.2756 dev acc 55.00 ped 0.7500 lr 3.7e-04 1s
+ep  60 loss 0.2970 dev acc 50.00 ped 0.8500 lr 3.7e-04 1s
+ep  61 loss 0.2653 dev acc 40.00 ped 0.9500 lr 3.6e-04 1s
+ep  62 loss 0.2467 dev acc 55.00 ped 0.8000 lr 3.6e-04 1s
+ep  63 loss 0.2340 dev acc 50.00 ped 0.7500 lr 3.6e-04 1s
+ep  64 loss 0.2342 dev acc 40.00 ped 0.8500 lr 3.5e-04 1s
+ep  65 loss 0.2258 dev acc 55.00 ped 0.6500 lr 3.5e-04 1s
+ep  66 loss 0.2419 dev acc 55.00 ped 0.6500 lr 3.5e-04 1s
+ep  67 loss 0.2446 dev acc 60.00 ped 0.6000 lr 3.5e-04 1s
+ep  68 loss 0.2155 dev acc 60.00 ped 0.6000 lr 3.4e-04 1s
+early stopping
+dev {'n': 20, 'acc': 55.0, 'ped': 0.65, 'ned': 0.1458, 'bcfs': 0.8256, 'fer': 0.1027, 'cov@5': 75.0, 'cov@10': 75.0, 'decode_seconds': 4.2}
+test {'n': 20, 'acc': 65.0, 'ped': 0.75, 'ned': 0.1381, 'bcfs': 0.7839, 'fer': 0.0746, 'cov@5': 75.0, 'cov@10': 75.0, 'decode_seconds': 2.2825}
+[exit 0]
+$ C:\Python313\python.exe -X utf8 -m protorec.train --model transformer --out results/purus_r0/transformer_s0 --d_model 128 --layers 2 --ff 256 --dropout 0.2 --lr 2e-3 --dataset purus_r0 --epochs 80 --patience 15 --batch 16 --beam 5 --augment 0.3 --seed 0
+transformer on purus_r0: 674,732 params, vocab 44, train 159, dev 20, test 20
+ep   1 loss 3.9322 dev acc 0.00 ped 4.0500 lr 1.0e-03 11s *
+ep   2 loss 3.1192 dev acc 0.00 ped 4.1000 lr 2.0e-03 1s
+ep   3 loss 2.2941 dev acc 5.00 ped 2.9500 lr 1.6e-03 1s *
+ep   4 loss 1.9313 dev acc 0.00 ped 3.0500 lr 1.4e-03 1s
+ep   5 loss 1.7117 dev acc 5.00 ped 2.6500 lr 1.3e-03 1s *
+ep   6 loss 1.5931 dev acc 5.00 ped 2.5500 lr 1.2e-03 1s *
+ep   7 loss 1.4939 dev acc 5.00 ped 2.5000 lr 1.1e-03 1s *
+ep   8 loss 1.4078 dev acc 15.00 ped 2.4000 lr 1.0e-03 1s *
+ep   9 loss 1.3388 dev acc 5.00 ped 2.4000 lr 9.4e-04 1s
+ep  10 loss 1.2563 dev acc 5.00 ped 4.3500 lr 8.9e-04 2s
+ep  11 loss 1.1887 dev acc 0.00 ped 4.2000 lr 8.5e-04 1s
+ep  12 loss 1.1640 dev acc 0.00 ped 3.5000 lr 8.2e-04 1s
+ep  13 loss 1.1263 dev acc 0.00 ped 4.7500 lr 7.8e-04 2s
+ep  14 loss 1.0512 dev acc 0.00 ped 4.7000 lr 7.6e-04 1s
+ep  15 loss 1.0267 dev acc 0.00 ped 4.9000 lr 7.3e-04 2s
+ep  16 loss 1.0205 dev acc 0.00 ped 3.7000 lr 7.1e-04 1s
+ep  17 loss 0.9916 dev acc 5.00 ped 3.2500 lr 6.9e-04 1s
+ep  18 loss 0.9656 dev acc 0.00 ped 2.9500 lr 6.7e-04 4s
+ep  19 loss 0.9193 dev acc 0.00 ped 3.5500 lr 6.5e-04 2s
+ep  20 loss 0.8748 dev acc 0.00 ped 4.1000 lr 6.3e-04 1s
+ep  21 loss 0.8484 dev acc 5.00 ped 2.8500 lr 6.2e-04 1s
+ep  22 loss 0.8351 dev acc 5.00 ped 2.9500 lr 6.0e-04 1s
+ep  23 loss 0.8433 dev acc 5.00 ped 3.3000 lr 5.9e-04 1s
+early stopping
+dev {'n': 20, 'acc': 10.0, 'ped': 2.5, 'ned': 0.5467, 'bcfs': 0.4864, 'fer': 0.4586, 'cov@5': 15.0, 'cov@10': 15.0, 'decode_seconds': 4.44}
+test {'n': 20, 'acc': 0.0, 'ped': 2.7, 'ned': 0.5815, 'bcfs': 0.4908, 'fer': 0.4758, 'cov@5': 15.0, 'cov@10': 15.0, 'decode_seconds': 2.3114}
+[exit 0]
+$ C:\Python313\python.exe -X utf8 scripts/ensemble_decode.py --runs results/purus_r0/gru_s0 --out results/purus_r0/gru_tta --dataset purus_r0 --orders 5
+dev {'n': 20, 'acc': 50.0, 'ped': 0.7, 'ned': 0.1542, 'bcfs': 0.8285, 'fer': 0.1058, 'cov@5': 75.0, 'cov@10': 80.0, 'decode_seconds': 14.9605}
+test {'n': 20, 'acc': 60.0, 'ped': 0.8, 'ned': 0.1506, 'bcfs': 0.7819, 'fer': 0.0901, 'cov@5': 75.0, 'cov@10': 85.0, 'decode_seconds': 3.5521}
+[exit 0]
+$ C:\Python313\python.exe -X utf8 scripts/ensemble_decode.py --runs results/purus_r0/gru_s0,results/purus_r0/transformer_s0 --out results/purus_r0/ens2 --dataset purus_r0 --orders 5
+dev {'n': 20, 'acc': 50.0, 'ped': 0.95, 'ned': 0.2017, 'bcfs': 0.7392, 'fer': 0.1016, 'cov@5': 70.0, 'cov@10': 75.0, 'decode_seconds': 22.5557}
+test {'n': 20, 'acc': 65.0, 'ped': 0.75, 'ned': 0.1339, 'bcfs': 0.7885, 'fer': 0.0858, 'cov@5': 70.0, 'cov@10': 70.0, 'decode_seconds': 7.0089}
+[exit 0]
+$ C:\Python313\python.exe -X utf8 scripts/rerank_crf.py --dataset purus_r0 --run results/purus_r0/gru_tta --crf results/purus_r0/classic/crf.pkl --suffix _tta --n_cands 10
+scoring dev candidates with the CRFs...
+lambda=0    mu=0    dev acc 50.00 ped 0.700
+lambda=0.1  mu=0    dev acc 55.00 ped 0.600
+lambda=0.2  mu=0    dev acc 55.00 ped 0.600
+lambda=0.3  mu=0    dev acc 55.00 ped 0.600
+lambda=0.5  mu=0    dev acc 55.00 ped 0.600
+lambda=0.7  mu=0    dev acc 60.00 ped 0.550
+lambda=1    mu=0    dev acc 60.00 ped 0.550
+lambda=1.5  mu=0    dev acc 60.00 ped 0.550
+lambda=2    mu=0    dev acc 50.00 ped 0.650
+lambda=3    mu=0    dev acc 50.00 ped 0.650
+scoring test candidates with the CRFs...
+TEST: base acc 60.00 ped 0.800 -> reranked (lambda=0.7) acc 65.00 ped 0.600
+[exit 0]
+$ C:\Python313\python.exe -X utf8 scripts/rerank_crf.py --dataset purus_r0 --run results/purus_r0/ens2 --crf results/purus_r0/classic/crf.pkl --suffix _tta --n_cands 10
+scoring dev candidates with the CRFs...
+lambda=0    mu=0    dev acc 50.00 ped 0.950
+lambda=0.1  mu=0    dev acc 45.00 ped 1.050
+lambda=0.2  mu=0    dev acc 45.00 ped 1.000
+lambda=0.3  mu=0    dev acc 50.00 ped 0.850
+lambda=0.5  mu=0    dev acc 50.00 ped 0.800
+lambda=0.7  mu=0    dev acc 50.00 ped 0.800
+lambda=1    mu=0    dev acc 50.00 ped 0.800
+lambda=1.5  mu=0    dev acc 50.00 ped 0.800
+lambda=2    mu=0    dev acc 50.00 ped 0.800
+lambda=3    mu=0    dev acc 50.00 ped 0.800
+scoring test candidates with the CRFs...
+TEST: base acc 65.00 ped 0.750 -> reranked (lambda=0.5) acc 70.00 ped 0.500
+[exit 0]

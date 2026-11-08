@@ -1,0 +1,43 @@
+re-ranking 200 round-0 reconstructions from predictions_dev_tta.jsonl...
+== dev, start round4: it 0: 200 sets (0 new), pairs 5189 (P 55.6 R 58.7 F1 57.1 at 0.7), B3F 70.2 (P 87.0 R 58.8), exact 16.4%, mixed 26.0%, set acc 44.5, word acc 54.32 (mixed 29.8, partial 57.3, complete 78.9)
+  it 1: 5203 candidate pairs (829 positive), features in 2s
+    ablation [round-4 probability]: thr 0.3, pairwise F1 52.0, B3F 73.4 (P 88.6 R 62.7), exact 32.8%
+    ablation [+ agreement of the set reconstructions]: thr 0.3, pairwise F1 66.3, B3F 78.5 (P 90.9 R 69.2), exact 38.8%
+    ablation [+ derivability of each reflex from the other set]: thr 0.35, pairwise F1 78.4, B3F 85.7 (P 96.8 R 76.9), exact 59.5%
+    ablation [+ the current sets (all features)]: thr 0.35, pairwise F1 80.4, B3F 85.0 (P 96.2 R 76.1), exact 58.6%
+  decoded 119 sets in 83s (total 119)
+  it 1: 164 sets (119 new), pairs 5203 (P 86.2 R 75.4 F1 80.4 at 0.35), B3F 85.0 (P 96.2 R 76.1), exact 58.6%, mixed 7.9%, set acc 50.6, word acc 63.64 (mixed 25.6, partial 51.6, complete 85.9)  [110s]
+  it 2: 5197 candidate pairs (830 positive), features in 0s
+  decoded 18 sets in 10s (total 137)
+  it 2: 148 sets (19 new), pairs 5197 (P 86.2 R 78.3 F1 82.0 at 0.3), B3F 87.0 (P 95.0 R 80.2), exact 61.2%, mixed 11.5%, set acc 54.1, word acc 62.97 (mixed 32.1, partial 53.0, complete 77.5)  [16s]
+  it 3: 5204 candidate pairs (834 positive), features in 0s
+  decoded 13 sets in 9s (total 150)
+  it 3: 146 sets (15 new), pairs 5204 (P 86.9 R 78.5 F1 82.5 at 0.3), B3F 87.1 (P 94.6 R 80.6), exact 62.9%, mixed 12.3%, set acc 54.8, word acc 63.41 (mixed 41.0, partial 48.3, complete 78.4)  [14s]
+== dev: the round-5 loop on the re-assembled sets ({'tau': -10.0, 'merge': 'ned0.2', 'signal': 'crf'})
+  it 0: 146 sets (split 0/0 words out, - foreign; merged 0, - same etymon), B3F 87.1 (P 94.6 R 80.6), exact 62.9%, mixed 12.3%, set acc 54.8, word acc 63.41 (mixed 41.0, partial 48.3, complete 78.4)
+  decoded 30 sets in 16s (total 180)
+  decoded 5 sets in 3s (total 185)
+  it 1: 166 sets (split 27/32 words out, 47% foreign; merged 12, 83% same etymon), B3F 87.0 (P 98.4 R 77.9), exact 63.8%, mixed 3.6%, set acc 49.4, word acc 63.19 (mixed 18.8, partial 46.0, complete 84.8)
+  it 2: 166 sets (split 9/10 words out, 20% foreign; merged 10, 80% same etymon), B3F 87.0 (P 98.4 R 77.9), exact 63.8%, mixed 3.6%, set acc 50.0, word acc 63.19 (mixed 18.8, partial 46.0, complete 84.8)
+  it 3: 166 sets (split 9/10 words out, 20% foreign; merged 10, 80% same etymon), B3F 87.0 (P 98.4 R 77.9), exact 63.8%, mixed 3.6%, set acc 50.0, word acc 63.19 (mixed 18.8, partial 46.0, complete 84.8)
+dev done: 185 sets decoded beyond the cache; thresholds [0.35, 0.3, 0.3]
+re-ranking 200 round-0 reconstructions from predictions_test_tta.jsonl...
+== test, start round4: it 0: 200 sets (0 new), pairs 5402 (P 55.9 R 61.7 F1 58.7 at 0.7), B3F 70.4 (P 86.9 R 59.1), exact 9.7%, mixed 25.0%, set acc 44.0, word acc 54.46 (mixed 29.0, partial 55.4, complete 93.3)
+  it 1: 5414 candidate pairs (773 positive), features in 2s
+  decoded 127 sets in 97s (total 127)
+  it 1: 153 sets (127 new), pairs 5414 (P 86.8 R 82.9 F1 84.8 at 0.35), B3F 89.9 (P 96.3 R 84.3), exact 64.5%, mixed 7.8%, set acc 52.3, word acc 64.73 (mixed 30.8, partial 41.4, complete 83.7)  [99s]
+  it 2: 5406 candidate pairs (774 positive), features in 1s
+  decoded 18 sets in 12s (total 145)
+  it 2: 144 sets (18 new), pairs 5406 (P 88.7 R 86.5 F1 87.6 at 0.3), B3F 89.4 (P 94.4 R 84.9), exact 60.5%, mixed 11.1%, set acc 54.2, word acc 63.84 (mixed 25.9, partial 43.2, complete 82.1)  [13s]
+  it 3: 5408 candidate pairs (775 positive), features in 0s
+  decoded 7 sets in 3s (total 152)
+  it 3: 145 sets (12 new), pairs 5408 (P 87.9 R 87.4 F1 87.6 at 0.3), B3F 89.7 (P 94.7 R 85.1), exact 61.3%, mixed 10.3%, set acc 52.4, word acc 63.39 (mixed 24.0, partial 41.9, complete 82.1)  [3s]
+== test: the round-5 loop on the re-assembled sets ({'tau': -10.0, 'merge': 'ned0.2', 'signal': 'crf'})
+  it 0: 145 sets (split 0/0 words out, - foreign; merged 0, - same etymon), B3F 89.7 (P 94.7 R 85.1), exact 61.3%, mixed 10.3%, set acc 52.4, word acc 63.39 (mixed 24.0, partial 41.9, complete 82.1)
+  decoded 27 sets in 17s (total 179)
+  decoded 1 sets in 1s (total 180)
+  it 1: 166 sets (split 25/28 words out, 29% foreign; merged 7, 86% same etymon), B3F 88.4 (P 96.9 R 81.2), exact 61.3%, mixed 5.4%, set acc 46.4, word acc 62.05 (mixed 16.7, partial 42.4, complete 83.3)
+  it 2: 168 sets (split 6/7 words out, 29% foreign; merged 5, 100% same etymon), B3F 88.4 (P 97.2 R 81.1), exact 61.3%, mixed 4.8%, set acc 45.8, word acc 62.05 (mixed 18.5, partial 41.7, complete 83.3)
+  it 3: 168 sets (split 5/5 words out, 0% foreign; merged 5, 100% same etymon), B3F 88.4 (P 97.2 R 81.1), exact 61.3%, mixed 4.8%, set acc 45.8, word acc 62.05 (mixed 18.5, partial 41.7, complete 83.3)
+test done: 180 sets decoded beyond the cache
+exit 0

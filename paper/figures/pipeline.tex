@@ -1,0 +1,34 @@
+% TikZ overview of the reconstruction pipeline (input by \input in paper and slides)
+\begin{tikzpicture}[
+  font=\scriptsize,
+  node distance=4mm and 5mm,
+  box/.style={draw, rounded corners=2pt, align=center, inner sep=3pt, minimum height=7mm, fill=#1!12, draw=#1!60!black},
+  arr/.style={-{Latex[length=1.6mm]}, thick, gray!70!black}
+]
+\node[box=gray, minimum width=30mm] (input) {cognate set\\ \texttt{IT testa, FR tête, ES testa}};
+\node[box=gray, right=of input, minimum width=24mm] (tok) {tokenisation\\ NFC chars / IPA phones};
+\node[box=orange, above right=2mm and 8mm of tok] (msa) {centre-star MSA\\ majority vote};
+\node[box=orange, below=of msa] (crf) {CRF per language\\ (NW-aligned labels)\\ weighted ensemble};
+\node[box=blue, below=of crf] (gru) {BiGRU encoder\\ attentional GRU decoder};
+\node[box=blue, below=of gru] (trf) {Transformer\\ per-reflex positions\\ language embeddings};
+\node[box=green, right=of crf, minimum width=20mm] (nbest) {$n$-best\\ candidates};
+\node[box=purple, right=of nbest] (llm) {local LLM\\ re-ranking};
+\node[box=purple, above=of llm] (icl) {local LLM\\ retrieval-augmented\\ in-context reconstruction};
+\node[box=purple, below=of llm] (ann) {local LLM\\ error annotation\\ (+ rule validator)};
+\node[box=red, right=of llm, minimum width=18mm] (out) {proto-form\\ \texttt{testa}};
+\draw[arr] (input) -- (tok);
+\foreach \n in {msa, crf, gru, trf} \draw[arr] (tok.east) -- (\n.west);
+\draw[arr] (msa.east) -- (out.west);
+\draw[arr] (crf.east) -- (nbest.west);
+\draw[arr] (gru.east) -- (nbest.west);
+\draw[arr] (trf.east) -- (nbest.west);
+\draw[arr] (nbest) -- (llm);
+\draw[arr] (llm) -- (out);
+\draw[arr] (nbest.east) -- (out.west);
+\draw[arr] (tok.north) |- (icl.west);
+\draw[arr] (icl.east) -| (out.north);
+\draw[arr] (out.south) |- (ann.east);
+\node[box=gray, below=of input, minimum width=30mm] (train) {training sets\\ (retrieval memory)};
+\draw[arr] (train.east) -| ($(crf.west)+(-2mm,0)$) -- (crf.west);
+\draw[arr, dashed] (train.east) -- ++(4mm,0) |- (icl.west);
+\end{tikzpicture}

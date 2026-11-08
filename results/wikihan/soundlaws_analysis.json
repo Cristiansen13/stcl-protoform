@@ -1,0 +1,277 @@
+{
+ "dataset": "wikihan",
+ "min_count": 5,
+ "languages": {
+  "Cantonese": {
+   "n_correspondences_test": 4406,
+   "rulebook_acc": 66.93,
+   "unconditioned_acc": 52.5,
+   "irregular_pct": 8.06,
+   "unseen_proto_tokens": 0,
+   "n_train_units": 15467
+  },
+  "Gan": {
+   "n_correspondences_test": 929,
+   "rulebook_acc": 61.89,
+   "unconditioned_acc": 52.21,
+   "irregular_pct": 9.69,
+   "unseen_proto_tokens": 0,
+   "n_train_units": 3308
+  },
+  "Hakka": {
+   "n_correspondences_test": 2484,
+   "rulebook_acc": 68.08,
+   "unconditioned_acc": 60.51,
+   "irregular_pct": 7.93,
+   "unseen_proto_tokens": 0,
+   "n_train_units": 8692
+  },
+  "Jin": {
+   "n_correspondences_test": 1095,
+   "rulebook_acc": 64.38,
+   "unconditioned_acc": 52.51,
+   "irregular_pct": 14.16,
+   "unseen_proto_tokens": 0,
+   "n_train_units": 3801
+  },
+  "Mandarin": {
+   "n_correspondences_test": 4410,
+   "rulebook_acc": 67.51,
+   "unconditioned_acc": 53.11,
+   "irregular_pct": 8.16,
+   "unseen_proto_tokens": 0,
+   "n_train_units": 15471
+  },
+  "Hokkien": {
+   "n_correspondences_test": 4271,
+   "rulebook_acc": 63.8,
+   "unconditioned_acc": 52.59,
+   "irregular_pct": 12.5,
+   "unseen_proto_tokens": 0,
+   "n_train_units": 15020
+  },
+  "Wu": {
+   "n_correspondences_test": 2120,
+   "rulebook_acc": 59.48,
+   "unconditioned_acc": 43.49,
+   "irregular_pct": 10.75,
+   "unseen_proto_tokens": 0,
+   "n_train_units": 7351
+  },
+  "Xiang": {
+   "n_correspondences_test": 1004,
+   "rulebook_acc": 63.75,
+   "unconditioned_acc": 53.88,
+   "irregular_pct": 13.05,
+   "unseen_proto_tokens": 0,
+   "n_train_units": 3433
+  }
+ },
+ "n_rules": {
+  "Cantonese": {
+   "proto_tokens": 51,
+   "conditioned": 127
+  },
+  "Gan": {
+   "proto_tokens": 48,
+   "conditioned": 67
+  },
+  "Hakka": {
+   "proto_tokens": 51,
+   "conditioned": 101
+  },
+  "Jin": {
+   "proto_tokens": 49,
+   "conditioned": 73
+  },
+  "Mandarin": {
+   "proto_tokens": 51,
+   "conditioned": 134
+  },
+  "Hokkien": {
+   "proto_tokens": 51,
+   "conditioned": 130
+  },
+  "Wu": {
+   "proto_tokens": 51,
+   "conditioned": 113
+  },
+  "Xiang": {
+   "proto_tokens": 48,
+   "conditioned": 61
+  }
+ },
+ "final_system": {
+  "file": "results/wikihan/ens4/predictions_test.jsonl",
+  "n": 1033,
+  "acc_by_irregular_correspondences": {
+   "0": {
+    "n": 358,
+    "acc": 77.37
+   },
+   "1": {
+    "n": 215,
+    "acc": 68.37
+   },
+   "2+": {
+    "n": 460,
+    "acc": 38.48
+   }
+  },
+  "mean_irregular_correct": 1.281,
+  "mean_irregular_wrong": 2.963,
+  "errors_more_regular_than_gold_pct": 73.61,
+  "examples_over_regularisation": [
+   {
+    "gold": "k w i j 去",
+    "pred": "k j w e j 去",
+    "reg_gold": -5.48,
+    "reg_pred": -5.34
+   },
+   {
+    "gold": "ʔ j i e ŋ 平",
+    "pred": "ʔ j æ ŋ 平",
+    "reg_gold": -2.18,
+    "reg_pred": -1.94
+   },
+   {
+    "gold": "ɣ æ n 上",
+    "pred": "ɣ a n 去",
+    "reg_gold": -4.28,
+    "reg_pred": -1.17
+   },
+   {
+    "gold": "l j i e ŋ 平",
+    "pred": "l e ŋ 去",
+    "reg_gold": -8.31,
+    "reg_pred": -3.23
+   },
+   {
+    "gold": "ʈ j u 去",
+    "pred": "t͡ɕ u 去",
+    "reg_gold": -1.97,
+    "reg_pred": -1.38
+   },
+   {
+    "gold": "d͡z i p 入",
+    "pred": "t͡sʰ i p 入",
+    "reg_gold": -5.99,
+    "reg_pred": -3.56
+   },
+   {
+    "gold": "p e j 去",
+    "pred": "p j e j 去",
+    "reg_gold": -4.49,
+    "reg_pred": -3.73
+   },
+   {
+    "gold": "m j i e ŋ 平",
+    "pred": "m j æ ŋ 平",
+    "reg_gold": -6.66,
+    "reg_pred": -4.6
+   },
+   {
+    "gold": "p i m 上",
+    "pred": "p i n 上",
+    "reg_gold": -4.71,
+    "reg_pred": -2.08
+   },
+   {
+    "gold": "k j u 上",
+    "pred": "k j o 上",
+    "reg_gold": -2.39,
+    "reg_pred": -2.36
+   },
+   {
+    "gold": "d͡z o ŋʷ 平",
+    "pred": "t͡s o ŋʷ 平",
+    "reg_gold": -7.2,
+    "reg_pred": -2.59
+   },
+   {
+    "gold": "l e n 去",
+    "pred": "l j e n 去",
+    "reg_gold": -2.23,
+    "reg_pred": -0.48
+   },
+   {
+    "gold": "l o ŋ 平",
+    "pred": "l e ŋ 平",
+    "reg_gold": -4.55,
+    "reg_pred": -2.35
+   },
+   {
+    "gold": "ʈ͡ʂʰ j w e 平",
+    "pred": "t͡sʰ w o j 平",
+    "reg_gold": -7.7,
+    "reg_pred": -2.44
+   },
+   {
+    "gold": "s a n 平",
+    "pred": "ʂ æ n 平",
+    "reg_gold": -3.44,
+    "reg_pred": -1.81
+   },
+   {
+    "gold": "tʰ a m 上",
+    "pred": "tʰ a n 上",
+    "reg_gold": -8.64,
+    "reg_pred": -7.92
+   },
+   {
+    "gold": "s j e w 平",
+    "pred": "ʂ æ w 平",
+    "reg_gold": -8.29,
+    "reg_pred": -5.9
+   },
+   {
+    "gold": "ʂ i m 平",
+    "pred": "ɕ i m 平",
+    "reg_gold": -4.3,
+    "reg_pred": -3.75
+   },
+   {
+    "gold": "ɕ e p 入",
+    "pred": "ɲ e p 入",
+    "reg_gold": -5.24,
+    "reg_pred": -4.97
+   },
+   {
+    "gold": "p j u w 平",
+    "pred": "p w o t 入",
+    "reg_gold": -30.93,
+    "reg_pred": -5.27
+   },
+   {
+    "gold": "ɣ j w e j 去",
+    "pred": "ɣ j w ɨ j 去",
+    "reg_gold": -5.72,
+    "reg_pred": -2.82
+   },
+   {
+    "gold": "p i ŋ 平",
+    "pred": "p j æ ŋ 平",
+    "reg_gold": -4.04,
+    "reg_pred": -2.2
+   },
+   {
+    "gold": "ɣ ɛ ŋ 平",
+    "pred": "k j æ ŋ 去",
+    "reg_gold": -11.79,
+    "reg_pred": -6.85
+   },
+   {
+    "gold": "pʰ j i e k 入",
+    "pred": "pʰ e k 入",
+    "reg_gold": -6.63,
+    "reg_pred": -5.18
+   },
+   {
+    "gold": "ɣ a m 平",
+    "pred": "ɣ o m 平",
+    "reg_gold": -4.17,
+    "reg_pred": -2.08
+   }
+  ]
+ }
+}

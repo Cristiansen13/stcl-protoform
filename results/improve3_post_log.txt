@@ -1,0 +1,23 @@
+[04:15:45] copy GRU ready: test-time augmentation + CRF/lexicon re-ranking
+TEST: base acc 67.86 -> CRF only (lambda=0.7) acc 72.18 -> CRF + lexicon (lambda=0.5, mu=12) acc 78.08 ped 0.395
+[04:24:43] 4-model decoding ensemble (continued seed 0, seeds 1, 2, copy GRU), test-time augmented
+TEST: base acc 72.55 -> CRF only (lambda=0.3) acc 74.18 -> CRF + lexicon (lambda=0.7, mu=12) acc 80.08 ped 0.336
+[04:53:24] final ensembles and analysis
+3-seed decoding ensemble                                               acc 78.98 ped 0.369   _tta_rerank_lex
+3 GRU seeds + Transformer decoding ensemble                            acc 80.82 ped 0.322   _tta_rerank_lex
+continued GRU + seeds 1, 2 + copy GRU decoding ensemble                acc 80.08 ped 0.336   _tta_rerank_lex
+aug GRU seed 0                                                         acc 77.45 ped 0.410   _tta_rerank_lex
+aug GRU seed 1                                                         acc 77.50 ped 0.406   _tta_rerank_lex
+aug GRU seed 2                                                         acc 74.60 ped 0.458   _tta_rerank_lex
+aug GRU seed 0, continued                                              acc 78.66 ped 0.388   _tta_rerank_lex
+copy GRU                                                               acc 78.08 ped 0.395   _tta_rerank_lex
+aug Transformer                                                        acc 76.03 ped 0.431   _rerank_lex
+word-form GRU                                                          acc 75.50 ped 0.453   _rerank_lex
+Transformer 2-stage                                                    acc 65.07 ped 0.648   _rerank_crf
+word-form CRF ensemble                                                 acc 66.86 ped 0.599   (plain)
+majority of 3 GRU seeds (tie: seed 0)                                  acc 78.66 ped 0.386   
+majority of all 12 systems (tie: 3-seed decoding ensemble)             acc 80.14 ped 0.345   
+majority of 9 strongest systems (tie: 3-seed decoding ensemble)        acc 80.03 ped 0.346   
+majority of 11 neural systems (tie: 3-seed decoding ensemble)          acc 80.14 ped 0.340   
+oracle of all systems                                                  acc 90.04 ped 0.186   
+[04:53:46] improve3 post done

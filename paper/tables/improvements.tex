@@ -1,0 +1,41 @@
+\begin{tabular}{lrrrrl}
+\toprule
+System (ProtoRom) & Dev ACC & Test ACC & PED & Cov@5 & \\
+\midrule
+GRU, batch 64, 12 epochs (Table~\ref{tab:protorom}) & 62.64 & 60.54 & 0.785 & 76.4 &  \\
+CRF ensemble on dictionary word forms (Table~\ref{tab:protorom}: lemmas, 60.38) & 68.78 & 66.86 & 0.599 & 77.0 &  \\
+GRU, batch 32, 20 epochs & 61.65 & 60.06 & 0.775 & 76.6 &  \\
+\quad + dictionary word forms instead of lemmas & 69.88 & 66.70 & 0.654 & 82.6 &  \\
+\quad + 20,705 single-reflex training sets & 63.48 & 61.17 & 0.860 & 79.4 &  \\
+\quad + word forms + single-reflex sets + augmentation & 69.31 & 65.91 & 0.642 & 82.9 &  \\
+\quad best configuration, seed 1 & 67.47 & 65.07 & 0.695 & 82.5 &  \\
+\quad best configuration, seed 2 & 64.48 & 60.96 & 0.731 & 77.8 &  \\
+GRU (batch 64) decoded with beam5, length penalty 0.6 & 62.28 & 60.48 & 0.786 & 75.6 &  \\
+augmented GRU, test-time augmentation (6 reflex orders, fused beams) & 70.25 & 67.60 & 0.583 & 83.9 &  \\
+augmented GRU, test-time augmentation + CRF-consistency re-ranking of the 10-best ($\lambda$=0.5) & -- & 72.60 & 0.478 & -- & base 67.60 \\
+augmented GRU, test-time augmentation + reflex-prediction re-ranking only ($\lambda$=0, $\mu$=2) & -- & 69.92 & 0.535 & -- & \\
+augmented GRU, test-time augmentation + reflex-prediction + CRF-consistency re-ranking ($\lambda$=0.3, $\mu$=5) & -- & 72.34 & 0.480 & -- & \\
+augmented GRU, seed 1 & 67.47 & 65.07 & 0.695 & 82.5 &  \\
+augmented GRU, seed 2 & 64.48 & 60.96 & 0.731 & 77.8 &  \\
+augmented Transformer on word forms (single stage) & 67.21 & 63.65 & 0.656 & 83.6 &  \\
+\emph{reflex-prediction GRU (proto $\to$ daughter), reflex accuracy} & 55.59 & 52.66 & 1.021 & -- & \\
+GRU (batch 64) + CRF-consistency re-ranking ($\lambda$=0.7) & -- & 65.54 & 0.653 & -- & base 60.54 \\
+Transformer (2 stages) + CRF-consistency re-ranking ($\lambda$=1) & -- & 65.07 & 0.648 & -- & base 57.64 \\
+GRU on word forms + CRF-consistency re-ranking ($\lambda$=1) & -- & 70.28 & 0.524 & -- & base 66.70 \\
+augmented GRU (word forms + single-reflex sets) + CRF-consistency re-ranking ($\lambda$=1) & -- & 70.97 & 0.504 & -- & base 65.91 \\
+augmented Transformer on word forms + CRF-consistency re-ranking ($\lambda$=0.7) & -- & 69.81 & 0.512 & -- & base 63.65 \\
+Re-ranked GRU if = re-ranked Transformer, else CRF & -- & 66.91 & 0.638 & -- & \\
+Majority: re-ranked GRU, re-ranked Transformer, CRF & -- & 67.65 & 0.608 & -- & \\
+Oracle of these three & -- & 76.71 & 0.464 & -- & \\
+Majority: re-ranked aug. GRU, re-ranked word-form GRU, re-ranked Transformer, CRF & -- & 72.97 & 0.460 & -- & \\
+Majority: re-ranked aug. GRU, re-ranked Transformer, CRF & -- & 70.92 & 0.508 & -- & \\
+Oracle of the four systems & -- & 80.82 & 0.338 & -- & \\
+Majority: re-ranked aug. GRU, re-ranked word-form GRU, re-ranked Transformer, word-form CRF & -- & 72.87 & 0.449 & -- & \\
+Majority: re-ranked aug. GRU, re-ranked word-form GRU, re-ranked Transformer, word-form CRF, lemma CRF & -- & 72.97 & 0.454 & -- & \\
+Oracle of the five systems & -- & 81.40 & 0.327 & -- & \\
+Round 2: majority of 3 GRU seeds (tie: seed 0) & -- & 72.76 & 0.473 & -- & \\
+Round 2: majority of all 7 systems (tie: seed 0) & -- & 74.08 & 0.419 & -- & \\
+Round 2: majority of 5 strongest systems (tie: seed 0) & -- & 73.92 & 0.430 & -- & \\
+Round 2: oracle of all systems & -- & 83.35 & 0.280 & -- & \\
+\bottomrule
+\end{tabular}

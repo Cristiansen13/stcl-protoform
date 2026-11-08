@@ -1,0 +1,406 @@
+% Compile with: latexmk -xelatex slides.tex
+\documentclass[10pt,aspectratio=169]{beamer}
+\usetheme{Madrid}
+\usecolortheme{seahorse}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\usepackage{fontspec}
+\setmainfont{DejaVu Serif}[Scale=0.9]
+\setsansfont{DejaVu Sans}[Scale=0.9]
+\setmonofont{DejaVu Sans Mono}[Scale=0.85]
+\newfontfamily\cjkfont{Microsoft YaHei}
+\usepackage{booktabs,graphicx,amsmath,multirow,xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\newcommand{\cjk}[1]{{\cjkfont #1}}
+\newcommand{\todo}[1]{\textcolor{red}{[#1]}}
+\graphicspath{{../paper/figures/}}
+\newcommand{\tab}[1]{\InputIfFileExists{../paper/tables/#1.tex}{}{\todo{missing table \texttt{\detokenize{#1}}}}}
+\newcommand{\fig}[2]{\IfFileExists{../paper/figures/#2}{\includegraphics[width=#1]{#2}}{\todo{missing figure \texttt{\detokenize{#2}}}}}
+\newcommand{\figh}[2]{\IfFileExists{../paper/figures/#2}{\includegraphics[height=#1]{#2}}{\todo{missing figure \texttt{\detokenize{#2}}}}}
+
+\title[Proto-word reconstruction]{From Reflexes to Etymons}
+\subtitle{Classical, Neural and LLM Approaches to Proto-word Reconstruction in Romance and Sinitic}
+\author{Mihai Strejaru}
+\institute{Faculty of Mathematics and Computer Science, University of Bucharest\\STCL course project}
+\date{October 2026}
+
+\begin{document}
+
+\begin{frame}
+\titlepage
+\end{frame}
+
+\begin{frame}{The task: the comparative method, automated}
+\begin{columns}
+\column{0.55\textwidth}
+\begin{itemize}
+  \item Historical linguists reconstruct unattested ancestors from \emph{regular sound correspondences} between daughter languages.
+  \item Input: a \textbf{cognate set} (a bag of language--word pairs, many missing); output: the \textbf{proto-form}.
+  \item Romance: Latin is attested, but Romance words descend from \emph{spoken} Latin (Proto-Romance), which lexicographers (D\'ERom) reconstruct by the comparative method.
+  \item Applications: proposing etymons for words of debated origin, filling gaps in etymological dictionaries, priming reconstruction projects of under-documented families.
+\end{itemize}
+\column{0.45\textwidth}
+\begin{block}{Example (ProtoRom)}
+\small
+It.\ \emph{testa}, Fr.\ \emph{t\^ete}, Ro.\ \emph{țeastă}, Es.\ \emph{testa}, Pt.\ \emph{testa} $\Rightarrow$ Lat.\ \textbf{testa}\\[4pt]
+It.\ \emph{assenza}, Fr.\ \emph{absence}, Ro.\ \emph{absență}, Es.\ \emph{ausencia}, Pt.\ \emph{ausência} $\Rightarrow$ \textbf{absentia}
+\end{block}
+\begin{block}{Example (WikiHan)}
+\small
+Cantonese \emph{hyːn˧˥}, Hakka \emph{kʰi̯en˧˩}, Mandarin \emph{t͡ɕʰy̯ɛn˨˩}, Hokkien \emph{kʰi̯ɛn˥˩} $\Rightarrow$ Middle Chinese \textbf{kʰwen²} (\cjk{犬} `dog')
+\end{block}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Why it is hard}
+\begin{itemize}
+  \item \textbf{Set-valued input} of variable size: 61\% of ProtoRom sets have only two reflexes; French is present in 20\% of the sets.
+  \item \textbf{One-to-many backwards}: several Latin vowels merge in Romance, Middle Chinese finals collapse in Mandarin; evidence must be combined \emph{across} languages.
+  \item \textbf{Scarce labels}: a few thousand sets, each the product of expert work.
+  \item \textbf{Representation}: orthography (dictionaries) vs.\ IPA (field transcriptions) behave differently.
+  \item \textbf{Debatable gold standard}: nominative \emph{lupus} is the dictionary form, but Romance words descend from accusative \emph{lupum} / Proto-Romance \emph{*lupu}.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{State of the art (what we compare against)}
+\small
+\resizebox{\textwidth}{!}{\begin{tabular}{lll}
+\toprule
+Year & Work & Idea \\
+\midrule
+2018 & Ciobanu \& Dinu (COLING) & CRF sequence labelling per language + rank fusion \\
+2021 & Meloni et al.\ (NAACL) & seq2seq GRU + attention, 8.8k Romance sets \\
+2022 & Chang et al.\ (COLING) & WikiHan: Middle Chinese from 8 varieties \\
+2022 & List et al.\ (LChange) & trimmed alignments + correspondence patterns \\
+2023 & Kim et al.\ (ACL) & Transformer + language embeddings, per-reflex positions \\
+2023 & Akavarapu \& Bhattacharya (EMNLP) & Cognate Transformer (MSA Transformer) \\
+2024 & Lu et al.\ (LREC-COLING) & beam + reflex-prediction re-ranking \\
+2024 & Lu et al.\ (ACL, best paper) & DPD: semi-supervised daughter$\to$proto$\to$daughter \\
+2024 & Dinu et al.\ (EMNLP) & \textbf{ProtoRom} (19k sets), CRF / Transformer / Flan-T5, linguist error analysis \\
+\bottomrule
+\end{tabular}}
+\vspace{6pt}
+
+\textbf{This project}: one code base, same splits and metrics for all systems, two language families, three justified LLM uses, explainability and error analysis -- all on a CPU.
+\end{frame}
+
+\begin{frame}{Datasets}
+\centering\small
+\tab{datasets}
+\vspace{6pt}
+\begin{itemize}
+  \item \textbf{ProtoRom} (Dinu et al.\ 2024): orthographic, our etymon-grouped 80/10/10 split (all5 nested inside).
+  \item \textbf{Rom-phon / Rom-orth}: public 5,419-set subset of Meloni et al.\ (2021) with the split of Kim et al.\ (2023).
+  \item \textbf{WikiHan}: official split of Lu et al.\ (2024) $\Rightarrow$ directly comparable with published numbers. \textbf{H\'ou}: 39 varieties, 804 sets.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Data analysis: expectations vs.\ observations}
+\begin{columns}[c]
+\column{0.58\textwidth}\centering\fig{\textwidth}{data_coverage.pdf}
+\column{0.42\textwidth}\centering\fig{\textwidth}{data_conservativeness.pdf}
+\end{columns}
+\begin{itemize}\small
+  \item Expected Italian closest to Latin, French farthest: confirmed (NED 0.20 vs 0.39).
+  \item Expected Mandarin far from Middle Chinese: it is in the middle; Hakka is the most conservative, Wu and Jin the least (breathy voiced initials, tone contours never match abstract MC tones).
+  \item Surprise: raw dictionary forms are \emph{closer} to the etymon than the spaCy lemmas used by the original paper.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Systems}
+\begin{enumerate}
+  \item \textbf{Baselines}: copy the most conservative reflex; centre-star multiple alignment + column majority; $k$-NN over training sets.
+  \item \textbf{Classical}: CRF per language on Needleman--Wunsch-derived labels (\emph{t\^ete} $\to$ t/t, \^e/es, t/t, e/a), confidence-weighted ensemble; logistic-regression variant without transitions.
+  \item \textbf{Neural}: bidirectional GRU encoder, attentional GRU decoder (Meloni et al.\ 2021); input \texttt{<IT> t e s t a <sep> <FR> t ê t e <sep> ...} + language embeddings.
+  \item \textbf{Transformer}: pre-norm encoder--decoder, positions restart at every reflex (Kim et al.\ 2023); custom decoder exposing cross-attention.
+  \item \textbf{Embeddings}: learned vs.\ learned + PanPhon articulatory features (24-dim).
+  \item \textbf{LLMs} (Qwen2.5 7B/1.5B via Ollama, CPU): retrieval-augmented in-context reconstruction (zero/random-shot controls), $n$-best re-ranking, linguist-style error annotation validated against rules.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Metrics and protocol}
+\begin{itemize}
+  \item \textbf{ACC} exact match; \textbf{PED} token edit distance; \textbf{NED} length-normalised; \textbf{FER} PanPhon feature error rate (IPA only); \textbf{BCFS} B-cubed F-score (List 2019, \texttt{lingrex} implementation of the reference papers); \textbf{Cov@5} for ranked outputs.
+  \item \textbf{Lenient accuracy} on ProtoRom: both forms normalised to a Proto-Romance shape (-m dropped, -us$\to$-u, ae/oe/au monophthongised, h lost, geminates simplified), approximating the ``acceptable variants'' of Dinu et al.'s linguists.
+  \item Early stopping on dev PED; beam 5; several seeds where affordable; identical splits for all systems.
+  \item Everything runs on a 12-core CPU: 20 epochs on ProtoRom, 40 on the smaller sets.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Hyper-parameter tuning (WikiHan dev, 20 epochs)}
+\centering\scriptsize
+\tab{tuning}
+\vspace{4pt}
+\begin{itemize}\small
+  \item Under a fixed budget the decisive factor is learning speed: 2 layers + lr $2\cdot10^{-3}$ beats the 3-layer configurations of Kim et al.\ by 5 points; label smoothing changes nothing; wider models were too slow per epoch.
+  \item GRU: 128 units + lr $2\cdot10^{-3}$ reaches 52.6\% dev, above the best Transformer.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Results: ProtoRom (19,222 sets)}
+\centering\scriptsize
+\tab{results_protorom}
+\vspace{4pt}
+\begin{itemize}\small
+  \item GRU (12 epochs, 85 CPU min) 60.5\% exact / 68.3\% lenient; the \textbf{CRF ensemble ties it} (60.4\%) and beats the two-stage Transformer (57.6\%).
+  \item Transformer still rising at the end of every budget: a convergence-speed gap, not a capacity gap (Dinu et al.: 73.1\% after 200 epochs, batch 1, 5 GPU days).
+  \item Gold etymon is in the 5-best list for 76\% of the sets: ranking, not generation, is the bottleneck.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Pushing further: the controlled experiments (ProtoRom)}
+\centering
+{\renewcommand{\ref}[1]{5 of the paper}\resizebox*{!}{0.75\textheight}{\tab{improvements}}}
+\end{frame}
+
+\begin{frame}{Pushing further: brainstorm $\to$ controlled experiments}
+\begin{itemize}\small
+  \item \textbf{CRF-consistency re-ranking} of the neural 5-best (score $= \log P_{\text{seq2seq}} + \lambda \sum_L \log P_{\text{CRF}_L}$): GRU 60.5 $\to$ \textbf{65.5}, Transformer 57.6 $\to$ 65.1; no training needed.
+  \item Majority of the two re-ranked models and the CRF: \textbf{67.7\%} (oracle 76.7\%).
+  \item Length-normalised beam: no effect. LLM re-ranking: inconsistent ($+5$ for the Transformer, $-6$ for the GRU).
+  \item Data: raw dictionary forms instead of spaCy lemmas: GRU 60.5 $\to$ \textbf{66.7}; + CRF re-ranking $\to$ 69.9\%. Adding the 20,705 discarded single-reflex rows + reflex-shuffle/dropout augmentation: same accuracy but a robust model (Italian ablation $-$13 instead of $-$31) and \textbf{70.8\%} after re-ranking.
+  \item Test-time augmentation (decode under 6 reflex orders, fuse beams): $+1.7$; + CRF re-ranking of the fused 10-best: \textbf{72.6\%} single pipeline. The reflex-prediction re-ranker of Lu et al.\ (2024): $+2.3$ alone, nothing on top of the CRF term.
+  \item Same data changes for the Transformer: 57.6 $\to$ 63.6\% in half the epochs.
+  \item Final majority vote of seven systems (3 GRU seeds, 2 Transformers, word-form GRU, CRF): \textbf{74.1\%} (oracle 83.4\%) $>$ Dinu et al.'s 73.1\% obtained with 5 GPU days. Halving the batch or length-normalising the beam: no effect.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Round 3: ensembles inside the beam, a Latin word list, a copy mechanism}
+\begin{itemize}\small
+  \item \textbf{Decoding-time ensemble}: the three seeds vote at every beam step (mean log-probability). ProtoRom: 65.9 $\to$ 70.0\%, with test-time augmentation 67.6 $\to$ 71.5\% (Cov@10 88.9\%). WikiHan, official split: GRU + GRU-PanPhon + Transformer + Transformer-PanPhon $\to$ \textbf{58.2\%} (single GRU 54.4; published 55.6 / 54.6 / 57.3 re-ranked).
+  \item \textbf{Latin lexicon as a soft constraint}: Whitaker's \emph{Words} expanded to the citation forms of the database (\emph{oculus / oculum / oculu}, infinitives, participles, \emph{-tio / -tor}): 164k forms, 84--86\% of the etymons. Re-ranking score $\log P + \lambda\,\mathrm{CRF} + \mu\,[p \in \text{lexicon}]$. Worth $+5$ to $+6$ on \emph{every} model: seed 0 72.6 $\to$ \textbf{77.5\%}, Transformer 69.8 $\to$ 76.0, word-form GRU 70.3 $\to$ 75.5. Repairs 113 errors, breaks 21; a hard filter is worse (14\% of etymons are not in the list).
+  \item 3-seed ensemble + TTA + CRF + lexicon: \textbf{79.0\%} (PED 0.37), five points above round 2; with the Transformer in the ensemble \textbf{80.8\%} (PED 0.32). Remaining errors: gold outside the 10-best (257 / 428), citation convention only (112), gold not in the lexicon (57).
+  \item \textbf{Copy mechanism} (pointer-generator GRU): faster first epoch, same end point (65.6 vs 65.9\%, same ablations; 78.1\% after re-ranking): the attention already copies. \textbf{Continued training} of seed 0 (+10 epochs): 65.9 $\to$ 67.7\%, and \textbf{78.7\%} after re-ranking, the best single model. Mixed 3 GRU + Transformer ensemble: \textbf{80.8\%}; every step significant (paired bootstrap, Table in the paper).
+  \item Not transferable to WikiHan: the training syllables cover 64\% of the test readings and could fix 34 errors at most (Latin is attested, Middle Chinese is not).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Results: WikiHan (official split, same test set as the literature)}
+\centering\scriptsize
+\tab{results_wikihan}
+\begin{itemize}\footnotesize
+  \item 40 CPU epochs recover 98\% (GRU 54.4 vs 55.6) and 95\% (Transformer 51.8 vs 54.6) of the published accuracy; same ranking as Lu et al.\ (2024).
+  \item PanPhon features: Transformer 51.8 $\to$ 52.2, FER 0.074 $\to$ 0.070, converges in 13 instead of 30 epochs.
+  \item Rom-phon (IPA Romance, 3.8k sets): GRU 34.2\% (published 36.7), GRU + PanPhon \textbf{38.3\%}; the Transformer needs far more updates (12--15\%).
+  \item Classical systems fall behind on Sinitic data (CRF 38\%, copying any variety 0\%, $k$-NN 39\% from homophones and phonetic series): the Middle Chinese syllable is an interaction of initial, final and tone that windowed per-language correspondences capture only in part.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Results across datasets}
+\centering
+\fig{0.8\textwidth}{results_accuracy.pdf}
+\vspace{4pt}
+\begin{itemize}\small
+  \item Neural models beat alignment / instance baselines everywhere; the CRF ensemble ties the GRU on ProtoRom, is the best system under our budget on the small IPA Romance subsets (Rom-phon 37\%, Rom-orth 45\%; corrected in round 4 after a token-splitting bug) and is 16 points behind on Sinitic data, where correspondences span the whole syllable.
+  \item Under a fixed CPU budget the GRU is the most compute-efficient architecture; the Transformer is more robust and more interpretable.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Preprocessing and embeddings (equal 12-epoch budget on ProtoRom)}
+\begin{columns}
+\column{0.52\textwidth}\centering\resizebox{\columnwidth}{!}{\tab{preprocessing}}
+\column{0.48\textwidth}\centering\resizebox{\columnwidth}{!}{\tab{embeddings}}
+\end{columns}
+\vspace{6pt}
+\begin{itemize}\small
+  \item Expected diacritics to matter: stripping them changes nothing for the Transformer (39.4 vs 40.3), but costs the window-based CRF/LogReg 1--4 points.
+  \item Raw dictionary forms beat spaCy lemmas by 5 points ($p<0.001$); lemmatisation only removed information.
+  \item PanPhon articulatory features: +5.4 on ProtoRom, +4.1 for the GRU on Rom-phon; on WikiHan same accuracy but better PED/FER and convergence in half the epochs; never hurt.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{How many and which reflexes matter?}
+\begin{columns}
+\column{0.4\textwidth}\centering \fig{\textwidth}{accuracy_by_n.pdf}
+\column{0.6\textwidth}\centering \fig{\textwidth}{ablation.pdf}
+\end{columns}
+\vspace{4pt}
+\begin{itemize}\small
+  \item Leave-one-language-out follows the backward entropy of the alignments: Italian ($-$18/$-$31 pts), Portuguese, Spanish $\gg$ Romanian, French ($-$4); Cantonese ($-$19 Transformer, $-$52 GRU) $\gg$ Mandarin, Hokkien $\gg$ the rest.
+  \item The GRU learned \emph{positions} (collapses without the first reflex); the Transformer learned \emph{languages} and degrades gracefully.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Explainability: attention and embeddings}
+\centering
+\figh{0.43\textheight}{attention_protorom_transformer_s0.pdf}\\
+\figh{0.43\textheight}{embeddings_protorom_transformer_s0.pdf}
+\end{frame}
+
+\begin{frame}{Error analysis}
+\centering
+\figh{0.4\textheight}{errors_protorom.pdf}
+\begin{columns}[T]
+\column{0.5\textwidth}\centering\resizebox{\columnwidth}{!}{\tab{error_categories}}
+\column{0.5\textwidth}\centering\resizebox{\columnwidth}{!}{\tab{lenient}}
+\end{columns}
+\end{frame}
+
+\begin{frame}{LLMs: in-context reconstruction, re-ranking, annotation}
+\centering\scriptsize
+\tab{llm_reconstruct}\\[6pt]
+\tab{llm_rerank}
+\vspace{4pt}
+\begin{itemize}\small
+  \item Qwen2.5-7B + 8 \emph{retrieved} analogous sets: 45.3\% exact (52.7\% lenient); zero-shot 30.7\%, 8 \emph{random} sets 31.3\% $\Rightarrow$ the gain is analogy, not format. 1.5B: 23.3\%.
+  \item As a judge of the 5-best list: helps a weak model in a language it knows (Transformer, Latin: 44 $\to$ 49\%), hurts a strong one (GRU, Latin: 57 $\to$ 51\%) and an unknown notation (Middle Chinese: 52 $\to$ 42\%).
+  \item As an annotator: the naive prompt labels 100\% of errors ``acceptable'' (23\% agreement with rules); giving it the alignment to judge, not compute: 13\% acceptable (lenient rule: 17\%), 36\% agreement.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{End-to-end application}
+{\scriptsize\ttfamily
+\$ python -m protorec.app --it testa --fr tête --ro țeastă --es testa --pt testa\\
+msa\_majority -> testa \quad (IT te-sta | FR t--ête | RO țeastă | ES te-sta | PT te-sta)\\
+crf \quad -> testa\\
+gru \quad -> teasta \quad n-best: teasta (-0.97), taesta (-2.02), teaste (-2.78) ...\\
+transformer -> testa \quad n-best: testa (-0.43), texta (-2.25), thesta (-2.63) ...\\
+\hspace*{1.2em}attention: t<-t (FR); e<-e (PT); s<-s (IT); t<-t (IT); a<-ț (RO)\\[4pt]
+\$ python -m protorec.app --it lupo --es lobo --pt lobo --ro lup\\
+crf -> lupu \quad gru -> lupus \quad transformer -> lupus (then lupu, luput, lupum)\\[4pt]
+\$ python -m protorec.app --dataset wikihan --Cantonese "hyːn˧˥" --Mandarin "t͡ɕʰy̯ɛn˨˩" --Hakka "kʰi̯en˧˩" --Hokkien "kʰi̯ɛn˥˩"\\
+transformer -> kʰwen\cjk{上} \quad (= Baxter \& Sagart's reading of \cjk{犬} `dog')
+}
+\begin{itemize}
+  \item every system, its $n$-best list, the alignment of the majority baseline and the attended reflex character for every output character;
+  \item \texttt{--llm qwen2.5:7b} adds the retrieval-augmented LLM reconstruction and LLM re-ranking.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Web demo (round 3): the final pipeline with its explanations}
+\centering
+\figh{0.68\textheight}{webdemo.png}
+\vspace{2pt}
+{\small \texttt{python -m uvicorn --app-dir src protorec.web:app} --- every system, the fused 10-best of the GRU ensemble, alignment, attention, and the re-ranking table (seq2seq score, per-language CRF consistency, lexicon membership); JSON via \texttt{POST /api/reconstruct}.}
+\end{frame}
+
+\begin{frame}{Round 4: beyond the pipeline (sound laws, the second direction)}
+\begin{itemize}\small
+  \item \textbf{Rule books} (\texttt{protorec.soundlaws}): every training alignment counted per proto token and context (left/right neighbour, their C/V/tone class, back-off at $n<5$): a readable, model-free $P(\text{outcome} \mid \text{token}, \text{context})$. Predicts 92\% of the Italian test correspondences, 84--87\% RO/ES/PT, 77\% FR (context: $+4$ IT, $+11$ to $+16$ elsewhere); only 60--68\% on WikiHan (whole-syllable dependencies: where seq2seq beats the CRF).
+  \item The rules are the textbook ones in orthographic disguise: IT \emph{t}$\to$\emph{z} / a\_i, \emph{ct}$\to$\emph{tt}; FR \emph{-a}$\to$\emph{-e}, \emph{-tio}$\to$\emph{-tion}; RO/ES drop \emph{-us}; PT \emph{-tio}$\to$\emph{-ção}.
+  \item \textbf{Errors follow irregularity}: final pipeline 91.4\% on sets with no irregular correspondence, 86.2\% with one, 65.0\% with two or more (WikiHan 77 / 68 / 39); 55\% of the ProtoRom errors (74\% WikiHan) are \emph{more regular} than the gold form: the models over-regularise, exactly what a word list fixes.
+  \item \textbf{The second direction}: the reflex-prediction GRU (52.7\% per reflex; IT 66 $>$ RO 57 $>$ PT 51 $>$ ES 48 $>$ FR 34) as a tool (\texttt{--reflexes-of noctem}, demo form) and as a \emph{round trip} check: every given reflex regenerated from the final answer, unregenerated ones flagged.
+  \item Demo: sound-law view per correspondence, round trip, feedback line $\to$ \texttt{data/feedback/} (active-learning hook); \texttt{pip install -e .[web]} $\to$ \texttt{protorec}, \texttt{protorec-train}, \texttt{protorec-web}.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Round 4: cognate detection, end-to-end, five more families}
+\begin{itemize}\footnotesize
+  \item \textbf{Before reconstruction comes cognate detection} (\texttt{protorec.cognates}): word pairs classified from surface similarity, PMI sound-correspondence alignment scores (LexStat-style) and \emph{reconstruction agreement} (the per-language CRF reconstructs an etymon from each word alone); sets assembled by constrained average-linkage (one word per language), thresholds tuned on dev. Evaluated at the etymon level: ProtoRom keeps several sets per etymon (42\% of the training sets), 1,396 test groups, 3,967 distinct words.
+  \item Test B$^3$F of the assembled sets: surface 51.2 $\to$ + PMI 59.1 $\to$ + CRF agreement \textbf{77.5} (P 90.1, R 68.1; 52\% of the groups exact; pairwise F$_1$ 8.7 $\to$ 20.1 $\to$ 52.9). Reconstruction is \emph{the} feature that tells cognates from derivational look-alikes in a Latinism-dominated database.
+  \item \textbf{End-to-end} (word lists $\to$ sets $\to$ etymons with the final pipeline): word-level accuracy 80.3 on gold sets $\to$ \textbf{67.0} on assembled sets. Words in mixed sets (21\%) 29.7, in pure sets 76.7; pure \emph{and complete} sets are reconstructed at 90.1 (more than gold), pure but partial ones at 50.1: missing reflexes cost as much as wrong ones. Lexicon re-ranking is worth 10 points here (52.7 $\to$ 63.0 set accuracy).
+  \item \textbf{Five more families} (List et al.\ 2022: Bai, Burmish, Karen, Lalo, Purus; 199--1,251 sets, 3--10 languages, IPA with tones; 5 random re-splits each): the unchanged pipeline (no lexicon) reaches B$^3$F \textbf{0.78 / 0.83 / 0.83 / 0.73 / 0.79} vs the published SVM 0.79 / 0.84 / 0.87 / 0.72 / 0.90: matches on Bai, Burmish, Lalo with 80\% instead of 90\% of the data; behind on Karen and Purus (159 training sets: Transformer collapses, CRF ensemble alone best at 0.81). CRF re-ranking $+0.04$ to $0.06$; exact accuracy 48--62\%. Karen exposed a CRF decoder bug (IPA tokens split since round 1): fixed, classical numbers corrected (WikiHan 27 $\to$ 38\%, Rom-phon 11 $\to$ 37\%).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Round 5: closing the loop (assembly $\leftrightarrow$ reconstruction)}
+\begin{itemize}\small
+  \item Round 4 lost its words in \emph{mixed} sets (two etymons together) and \emph{partial} sets (one etymon spread over several sets); the detector only saw single-word CRF reconstructions (33--57\% right), while the final system gets 63\% of the assembled sets and 90\% of the complete pure ones.
+  \item \textbf{Iterate} (List et al.\ 2019): reconstruct the assembled sets $\to$ let the reconstructions correct the assembly $\to$ re-decode what changed $\to$ repeat ($\le 3$ times). Nothing is trained; thresholds tuned on the assembled dev word list, test touched once.
+  \item \textbf{Split}: a member whose reflex the CRF of its language cannot derive from the set's reconstruction ($\log P_{\mathrm{CRF}} < \tau$) becomes a set of its own (precision). \textbf{Merge}: two sets with no language in common whose reconstructions agree (exact / mutual top-3 / NED) are joined, strongest detector support first (recall).
+  \item \textbf{Dev}: split best at $\tau=-10$ (295 words out, B$^3$P 91.8 $\to$ 98.8, mixed sets 13 $\to$ 1.8\%, word acc.\ 67.8 $\to$ 69.9); merge within NED 0.2 adds 436 joins (B$^3$F 85.1, word acc.\ 71.0); converges at iteration 2 (71.1).
+  \item \textbf{Test} (3,967 words): iteration 1 does the work: 350 words split off (87\% rightly), 470 merges (84\% join one etymon); B$^3$F 77.5 $\to$ \textbf{85.3}, exact groups 51.8 $\to$ 64.0\%, mixed sets 15.9 $\to$ 5.3\%, word accuracy 67.0 $\to$ \textbf{70.5} (gold sets: 80.3); 1,103 extra decodes (34 CPU min), nothing trained. What remains is recall (words alone or in too small a set): next, merge over the $n$-best lists and feed the set-level reconstruction to the detector itself.
+  \item The reflex-prediction model as the split signal gives the same assembly (word acc.\ 70.7; 92\% of the words in the identical set): the gain is the loop's, not the CRF's.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Round 6: the detector learns from the set-level reconstruction}
+\begin{itemize}\small
+  \item Round 5 corrected the assembly, but the detector never saw the set-level reconstruction. Round 6 puts it inside: a \textbf{second-stage detector} scores each candidate pair from the round-4 probability plus the \emph{derivability of each reflex from the other word's set} (CRF $\log P$, both directions), the agreement of the two set reconstructions (exact / top-3 / NED), their confidence (ensemble score, lexicon), the sizes of the sets, the languages they share, and whether the words are already together.
+  \item Candidates: the round-4 pairs $+$ every pair inside a current set $+$ every pair between sets whose reconstructions agree. Then re-cluster \emph{from scratch} (constrained average linkage), re-decode what changed, repeat: the assembly itself is iterated.
+  \item Trained on the assembled dev word list (labels $=$ etymon groups), one model per iteration; thresholds and number of iterations tuned there \emph{out of fold}; test touched once.
+  \item \textbf{Dev ablation} (out of fold, B$^3$F): round-4 probability alone 78.7 $=$ round 4; $+$ agreement of the set reconstructions 82.8; $+$ derivability from the other set \textbf{87.0}; $+$ set shape 87.5. The sets pool several reflexes; derivability asks whether the set would \emph{accept} the word.
+  \item \textbf{Test}: B$^3$F 77.5 (round 4) $\to$ 85.3 (round 5) $\to$ \textbf{87.8}; exact groups 51.8 $\to$ 64.0 $\to$ \textbf{71.3\%}; detector pair F$_1$ 52.9 $\to$ \textbf{77.6}; word accuracy 67.0 $\to$ 70.5 $\to$ \textbf{72.9} (gold sets 80.3: the gap 13.3 $\to$ 9.8 $\to$ 7.4). The round-5 loop on top \emph{hurts} (72.3: its moves were tuned for a rough assembly); starting from round 5 ends at the same place (72.7). 515 extra decodes, models train in seconds, nothing else trained.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Round 7: doublets, and the pairs the candidate set never proposes}
+\begin{itemize}\footnotesize
+  \item The ``missing 15\%'' of gold pairs, diagnosed: \textbf{10.4\% are same-language pairs} (doublets: PT \emph{ala} / \emph{asa}, ES \emph{abogar} / \emph{advocar}; 18\% of the etymon groups, a tenth of the words), which a one-word-per-language assembly can never contain (ceiling on test: B$^3$R 86.4, B$^3$F 92.7, exact 82.2\%; round 6: 81.6 / 87.8 / 71.3\%); the cross-language pairs the blocking misses are 4--5\%, all with surface NED $> 0.6$, and the $n$-best lists reach only one in ten of them.
+  \item \textbf{$n$-best candidates}: sets linked when they share a top-$n$ candidate or a top-$n$ candidate of one is within NED 0.2 of the other's first; four features more (closest candidates across the lists, shared candidates, best rank sum, surface NED).
+  \item \textbf{Doublets}: same-language pairs become candidates (inside a set, between linked sets, surface NED $\le 0.6$: 82--85\% of the gold doublet pairs), scored by the same second stage (\emph{can each form be derived from the other's set?}); the clustering admits a second word of a language only if that pair passes a \emph{doublet threshold} tuned on dev with the clustering threshold; the reconstructor is fed the form closest to the other languages.
+  \item \textbf{Dev sweep} (it.\ 1, out of fold): the top-$n$ lists add 0.4 of candidate recall and $\pm 0.3$ B$^3$F; the doublets add 9 points of candidate recall (86.0 $\to$ 95.1), B$^3$F 87.7 $\to$ 90.4, exact groups 69.6 $\to$ 74.6\%.
+  \item \textbf{Test}: $n$-best alone $+0.3$ B$^3$F. Doublets: candidate recall 85 $\to$ 95\%, pair F$_1$ 77.6 $\to$ 82.2, B$^3$F 87.8 $\to$ \textbf{91.0} (the one-per-language ceiling was 92.7), exact groups 71.3 $\to$ \textbf{76.6\%}; 205 sets with a doublet, 74\% of the admissions right. Word accuracy 72.9 $\to$ \textbf{73.4} only: the 383 second forms go from 51 to 58\% right (190 $\to$ 273 with their group), the first forms lose a tenth; a doublet is right as often as the set it joins, and which form is fed hardly matters (oracle $+2.9$ points on the 205 sets).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Round 8: the second stage on the five List et al.\ families}
+\begin{itemize}\footnotesize
+  \item Rounds 5--7 were ProtoRom only. Round 8 runs the round-6 chain (first stage, second stage with the set reconstructions as features, re-clustering, re-decoding) on Bai, Burmish, Karen, Lalo and Purus, end to end over the five re-splits, with each family's own round-4 reconstructor; nothing retrained.
+  \item \textbf{What the data changed}: the gold group is the cognate id (Proto-Lalo \emph{*a}$^1$ is the proto-form of seven sets); the word lists hold the \textbf{distractors} of every concept slot (the words whose set has no proto-form; without them the task is trivial: B$^3$F 98.6 / 99.5 on Purus / Karen from surface similarity); two blockings, the \textbf{concept block} of lexicostatistical lists vs.\ none (the ProtoRom protocol, which blocks nothing on tonal monosyllables); the first-stage feature set chosen on dev; the second stage trained on the own dev list or on the \textbf{pooled} dev lists of the five re-splits (test sets masked out).
+  \item \textbf{Concept block, test B$^3$F} (first stage $\to$ second): Purus 95.7 $\to$ \textbf{97.9}, Karen 97.4 $\to$ 97.4, Bai 89.7 $\to$ 89.8, Lalo 87.1 $\to$ \textbf{90.9} (exact sets 51 $\to$ 62\%), Burmish 75.8 $\to$ 75.3. Word accuracy from the raw lists within 0.6--1.7 points of the gold sets on four families (Lalo 62.3 vs 63.7, Purus 55.9 vs 57.6; ProtoRom after round 7: 6.9).
+  \item \textbf{No block}: first stage 55--72 on the tonal families; the set-level features are worth 5--14 points (Bai 57.1 $\to$ 71.2, Karen 71.5 $\to$ 81.5, Lalo 55.0 $\to$ 60.2) and 3--9 points of word accuracy, but stay 6--27 points below the block. Pooled training beats the own dev list where that list is small (Karen 81.5 vs 76.7, Bai 71.2 vs 67.8) and picks the same threshold in every re-split (own dev: 0.01 to 0.75).
+  \item The CRF-agreement feature, decisive on ProtoRom, is dropped by the dev choice on Purus and Karen (89.7 vs 96.1; 97.1 vs 97.6 with PMI alone). \textbf{Burmish}: partial, morpheme-level cognate sets, 43\% of the gold pairs cross the concept slots, candidate recall capped at 57--71\%, neither stage helps, words 14 points below the gold sets.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Round 9: partial cognates, the morpheme as the unit (Burmish)}
+\begin{itemize}\footnotesize
+  \item Why Burmish resisted round 8: morpheme-level, \textbf{cross-semantic} cognate ids (1,679 of 4,032 rows with 2+ morphemes; 286 ids span concepts: `snap / break' $\sim$ `blow one's nose'). On a morpheme-level test list half of the gold pairs cross the concept slots, a third of those within surface NED 0.6, and 45 are same-language pairs (the same morpheme in two words). Bai / Lalo / Purus: no cross-semantic id; Karen 3\%.
+  \item \textbf{What changes}: every morpheme occurrence in the list (146 round-8 words + 42 other occurrences + 174 distractors); the \textbf{block follows the morphemes}: same-language links (NED $\le 0.5$, scored $1 -$ NED), candidates \emph{propagated} through them (A:$x \sim$ A:$x'$ and (A:$x$, B:$y$) $\Rightarrow$ (A:$x'$, B:$y$)), cross-slot pairs through the round-4 blocking; up to 4 morphemes of a language per set behind round 7's gate, tuned jointly on dev; the rest is round 8.
+  \item \textbf{Candidates found}: candidate recall 46 $\to$ 87 (links + propagation) $\to$ \textbf{95\%}. Oracle, the new pairs scored by the gold: B$^3$F 72.1 $\to$ \textbf{88.7}, exact sets 4 $\to$ 48\%, morphemes right 36.5 $\to$ 49.5\% (gold groups 51.8); all pairs by the gold: 97.9.
+  \item \textbf{Scores missing}: the first stage on the wider set 72.1--73.1 (pair F$_1$ 33--35 vs 35.7; same-language admissions 73--79\% right); the second stage's OOF B$^3$F $=$ the first stage's, its iterations lower the pooled dev word accuracy in every re-split $\Rightarrow$ iteration 0 kept; at a fixed 2nd iteration 73.8--75.6 but 40--42\% of the morphemes. The round-8 chain on the morpheme list stays best: \textbf{73.4}, exact 14\%, \textbf{44.4\%} of the morphemes (42.2 after the first stage).
+  \item \textbf{Karen}: the wider block costs 11 points (96.8 $\to$ 85.4) where nothing crosses the slots. The method finds the pairs; a scorer for cross-slot pairs is what partial cognates need.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Round 10: a scorer for the cross-slot pairs}
+\begin{itemize}\footnotesize
+  \item Round 9 left Burmish with its candidates found (95\%) and unscored (B$^3$F 72.1; oracle 88.7). Round 10 gives the second stage \textbf{14 label-free features of a pair}, in four groups: \emph{detector} (the pair's own first-stage probability, surface NED, in-slot / same-language flags), \emph{propagation} (the best score through the same morpheme in another word, that link's similarity), \emph{support} (how many languages of the list have the same morpheme in both concept slots: a colexification signal read off the list; whether the pair's own languages are among them), \emph{structure} (morphemes per word, position, both compounds, the best probability between the \emph{other} morphemes). The rest is round 9.
+  \item \textbf{Burmish, test}: B$^3$F 72.1 $\to$ \textbf{79.9} (round-8 chain on the same list 73.4; oracle 88.7), exact sets 4 $\to$ 16\%, pair F$_1$ 35 $\to$ 53 (in slot 41 $\to$ 63, \textbf{cross slot 27 $\to$ 42}, same language 43 $\to$ 56), morphemes right 36.5 $\to$ \textbf{44.6\%} (gold groups 51.8); three iterations chosen in every re-split, dev and test agree again (pooled dev word accuracy 36 $\to$ 41, test B$^3$F 72 $\to$ 80).
+  \item \textbf{Ablation} (B$^3$F): detector alone 75.3 ($+3.2$: the propagated pairs' own probability), $+$ propagation 75.6, $+$ structure 77.3, $+$ support 75.2 (but the best single-group cross-slot F$_1$); all four \textbf{79.9}: complementary, the support count is what lets the others use the cross-slot pairs.
+  \item \textbf{Karen repaired}: 85.4 $\to$ \textbf{97.2} (round-8 chain 96.8), exact 45 $\to$ 87\%, words 41.0 $\to$ 45.8 (gold 46.4); the scorer predicts no cross-slot pair where none crosses the slots. The wider block is now safe on any family.
+  \item \textbf{What is left}: the nine points to the oracle are cross-slot \emph{precision} (35\% at recall 53: 551 predicted pairs per list for 364 gold ones); the features carry everything but the meaning. A gloss per morpheme or a colexification prior is the next feature.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Round 11: the LingPy baselines on the same lists}
+\begin{itemize}\footnotesize
+  \item The question every reader of rounds 4--10 asks first: \textbf{LingPy 2.6.14} (SCA, LexStat with UPGMA and with Infomap, edit distance, Turchin; \emph{Partial} at the morpheme level) on the project's own lists with the project's metrics. The scorer from the whole family list (unsupervised); thresholds at the published defaults \emph{and} tuned on the pooled dev lists as the chain's are; the partition induced on the round-8 / round-9 test lists; the assembly reconstructed by the family's own reconstructor; two trivial partitions (singletons, one set per slot) calibrate the metric.
+  \item \textbf{Word level}: Purus and Karen within a point (chain 97.9 vs LexStat 96.7; 97.4 vs 97.9); \textbf{Bai and Lalo: SCA wins} by 6 and 4 points (95.9 vs 89.8, 94.9 vs 90.9; exact sets 77 vs 52 and 62\%); Burmish: the singletons score 75.2 and so does everything else (43\% of the gold pairs cross the slots) -- only pairs and words separate the methods (Turchin F$_1$ 37 / words 39, chain 39 / 40). The \textbf{words reconstructed follow the chain} (Bai 50.1 vs 49.0, Lalo 62.3 vs 62.1): the LingPy sets hold two words of a language, the chain's never do.
+  \item \textbf{Morpheme level}: Burmish, Partial 70--73.4, $+$ a glossless merge of identical morphemes 73.8; \textbf{round 10 at 79.9} is six points above (morphemes right 44.6 vs 40.2); Karen: Partial $+$ Infomap \textbf{98.4} above round 10 (97.2), the merge refused on dev as round 10 refused the cross-slot pairs.
+  \item \textbf{Lessons}: the published thresholds are off by up to 6 points (tune on dev); LexStat's scorer does not beat plain SCA on the tonal families; the chain's \emph{first stage} is the weak link on clean concept-slot lists, its second stage and its morpheme-level scorer are not. \textbf{Next}: SCA / LexStat as the first stage or as features inside the chain's constrained clustering (round 12).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Conclusions}
+\begin{itemize}
+  \item A complete CPU-only pipeline for proto-word reconstruction, evaluated on two families with the splits and metrics of the literature; WikiHan numbers within 1--3 points of the published GPU-trained models.
+  \item Under equal budget: GRU $\approx$ CRF ensemble (60.5 / 60.4\% on ProtoRom) $>$ Transformer (57.6\%); the Transformer is the more robust and interpretable model (phylogeny in its language embeddings).
+  \item Error analysis $\to$ improvements: raw forms ($+6$), CRF-consistency re-ranking ($+4$ to $+7$), augmentation for robustness, test-time augmentation ($+2$), decoding-time ensembles ($+4$), a Latin word list as a soft constraint ($+5$ on every model): final pipeline \textbf{80.8\%} on ProtoRom (single model 78.7\%) and \textbf{58.2\%} on WikiHan, above the GPU-trained state of the art on both, at a fraction of the cost. The cheapest knowledge sources (a word list, the regularity requirement) beat architecture.
+  \item LLMs: useful as analogical reconstructors (45\% from retrieved examples, 0 training) and as judges; useless as free-form annotators unless the program does the aligning.
+  \item A fifth of all ``errors'' are acceptable Proto-Romance variants; the rest concentrate on Latin vowel contrasts and endings that the reflexes cannot decide.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Round 12: SCA inside the chain}
+\begin{itemize}\footnotesize
+  \item The consequence of round 11: the \textbf{SCA and LexStat distances} (exactly as LingPy's clustering computes them) as two features of \emph{both} stages, and the distance alone as an \textbf{unsupervised first stage} under the chain's one-word-per-language clustering (= LingPy's partition with the constraint); eight first-stage variants chosen on dev; the lists and protocol of rounds 8--10.
+  \item \textbf{First stage}: the SCA distance alone wins on Purus 98.4, Karen 97.4, Bai \textbf{96.7} (round 8: 89.7), Lalo \textbf{97.1} (87.1), 1--4 points above LingPy's unconstrained partition; the chain ends at \textbf{98.3 / 97.4 / 97.1 / 97.3} (round 8: 97.9 / 97.4 / 89.8 / 90.9), exact sets Bai 52 $\to$ 84\%, Lalo 62 $\to$ 89\%. The supervised detector \emph{with} the distances stays 3--7 points below the distance alone: its training pairs are not the pairs of a concept slot (thresholds at 0.01--0.05; concept-slot negatives +2.6 on Bai, not enough).
+  \item \textbf{The words do not follow}: Bai 50.1 $\to$ 47.4\%, Karen 44.7 $\to$ 43.7 (Lalo, Purus level). Not homophony, not the distractors: SCA \emph{splits the sets whose regular correspondences are far apart} (*kʰro² from kʰo / tsʰɿ / ʈʂʰi / tɕʰjə̃ \ldots: one set under the CRF agreement, eight singletons under SCA), which the reconstructor needs whole; the round-8 probability restored in the second stage repairs Karen, not Bai.
+  \item \textbf{Morpheme level}: Burmish 79.2 vs round 10's 79.9 (level); the forced SCA first stage ends at 79.0 with \textbf{46.1\%} of the morphemes right (round 10: 44.6); Karen 98.1 (round 10: 97.2; Partial 98.4). \textbf{ProtoRom}: the SCA distance alone 80.9 at the group level vs 77.1 for the round-4 detector; the round-7 second stage on the SCA assembly ends where it ended (90.8 vs 91.0, words 73.0 vs 73.4\%).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Conclusions: rounds 4--12 and what comes next}
+\begin{itemize}\scriptsize
+  \item Round 4, beyond the pipeline: rule books of sound laws explain the reconstructions and predict the errors; reflex prediction closes the loop in the demo; cognate detection from word lists at B$^3$F 77.5 with reconstruction agreement as the decisive feature; end-to-end 67\% of the words (80\% from gold sets); five more families: the pipeline matches the published SVM on three of five.
+  \item Round 5, the loop closed (split what the reconstruction cannot derive, merge what agrees; two iterations, nothing retrained): assembly B$^3$F 77.5 $\to$ 85.3, exact groups 52 $\to$ 64\%, word accuracy 67.0 $\to$ 70.5\%.
+  \item Round 6, the detector learns from the sets: a second-stage detector with the derivability of each reflex from the \emph{other} word's set re-assembles the word list from scratch: B$^3$F \textbf{87.8}, exact groups \textbf{71\%}, pair F$_1$ 52.9 $\to$ 77.6, word accuracy \textbf{72.9\%}.
+  \item Round 7, the missing pairs read: two thirds are \emph{doublets} (two forms of one language), which one word per language can never hold; same-language pairs scored by the same second stage and admitted through a tuned gate: B$^3$F 87.8 $\to$ \textbf{91.0}, exact groups 71 $\to$ \textbf{77\%}, pair F$_1$ 82.2; word accuracy 73.4\%.
+  \item Round 8, the second stage on the five List families (the distractors of every concept slot in the lists, the cognate id as the gold group): with the concept block the first stage alone reaches B$^3$F 87--97 on four families, the second stage adds up to 4 points (Lalo 87.1 $\to$ \textbf{90.9}, Purus 95.7 $\to$ \textbf{97.9}) and the words from the raw lists are within 0.6--1.7 points of the gold sets; without the block the set-level features are worth 5--14 points but do not replace it; Burmish's partial cognate sets are the limit.
+  \item Rounds 9--10, the morpheme as the unit on Burmish: candidates that follow the morphemes find the pairs (recall 46 $\to$ 95\%) but nothing scores them; 14 label-free pair features then lift Burmish to B$^3$F \textbf{79.9} (round-8 chain 73.4), cross-slot F$_1$ 27 $\to$ 42, and repair Karen (85 $\to$ 97); what is left is cross-slot precision.
+  \item Rounds 11--12, the LingPy baselines and SCA inside the chain: level with LexStat on Purus / Karen, SCA 4--6 points ahead on Bai / Lalo; the SCA distance under the one-per-language clustering is then the best first stage (Bai 89.7 $\to$ 96.7, Lalo 87.1 $\to$ 97.1, ProtoRom 77.1 $\to$ 80.9), the chain ends at 97--98 on four families, but the words reconstructed do not follow (SCA splits the divergent regular sets the CRF agreement joins) and the supervised detector cannot combine the two; on ProtoRom the second stage ends where it ended (90.8 vs 91.0).
+  \item Next (ROADMAP.md): the reconstruction of partial sets, a doublet model of its own (regularity, Latin-likeness), a first stage trained on the lists it is run on (SCA with the CRF agreement), cross-slot precision (glosses, a colexification prior), GPU-scale training, DPD on RoBoCoP's unlabelled sets, phonetic ProtoRom, active learning in the demo.
+\end{itemize}
+\centering
+Code, data splits, logs and predictions: \texttt{src/protorec}, \texttt{scripts/}, \texttt{results/}
+\end{frame}
+
+\begin{frame}[allowframebreaks]{References}
+\tiny
+\bibliographystyle{plainnat}
+\bibliography{../paper/refs}
+\end{frame}
+
+\end{document}

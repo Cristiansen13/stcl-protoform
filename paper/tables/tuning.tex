@@ -1,0 +1,12 @@
+\begin{tabular}{llrrrr}
+\toprule
+Model & Configuration & Params & Dev ACC\,\% & Dev PED & Best ep. \\
+\midrule
+gru & h=256, L=1, drop=0.2, lr=0.001, B=64 & 1634k & 0.00 & 3.536 & 1/2 $\dagger$ (156 s/ep) \\
+gru & h=128, L=1, drop=0.2, lr=0.002, B=64 & 521k & 52.61 & 0.830 & 18  \\
+transformer & $d$=128, L=3, ff=256, drop=0.2, lr=0.001, ls=0.0, B=64 & 1054k & 44.29 & 0.971 & 19  \\
+transformer & $d$=128, L=3, ff=256, drop=0.2, lr=0.001, ls=0.1, B=64 & 1054k & 44.68 & 0.977 & 19  \\
+transformer & $d$=128, L=2, ff=256, drop=0.1, lr=0.002, ls=0.0, B=64 & 723k & 49.52 & 0.884 & 17  \\
+transformer & $d$=192, L=3, ff=384, drop=0.3, lr=0.001, ls=0.1, B=64 & 2318k & 4.45 & 2.754 & 3/3 $\dagger$ (123 s/ep) \\
+\bottomrule
+\end{tabular}

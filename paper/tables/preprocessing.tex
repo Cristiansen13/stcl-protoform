@@ -1,0 +1,16 @@
+\begin{tabular}{llrrrr}
+\toprule
+System & Input representation & ACC\,\% & PED & NED & BCFS \\
+\midrule
+Transformer (ProtoRom, 12 ep.) & lemmas (default) & 39.41 & 1.507 & 0.204 & 0.732 \\
+Transformer (ProtoRom, 12 ep.) & dictionary word forms & 44.31 & 1.263 & 0.165 & 0.772 \\
+Transformer (ProtoRom, 12 ep.) & lemmas, diacritics stripped & 40.25 & 1.445 & 0.193 & 0.741 \\
+Transformer (ProtoRom, 12 ep.) & lemmas + PanPhon features & 44.84 & 1.254 & 0.169 & 0.773 \\
+CRF ensemble (ProtoRom-all5) & lemmas (default) & 50.78 & 0.812 & 0.125 & 0.835 \\
+LogReg ensemble (ProtoRom-all5) & lemmas (default) & 53.91 & 0.711 & 0.111 & 0.856 \\
+CRF ensemble (ProtoRom-all5) & dictionary word forms & 50.78 & 0.812 & 0.125 & 0.835 \\
+LogReg ensemble (ProtoRom-all5) & dictionary word forms & 50.00 & 0.773 & 0.121 & 0.843 \\
+CRF ensemble (ProtoRom-all5) & lemmas, diacritics stripped & 50.00 & 0.875 & 0.136 & 0.817 \\
+LogReg ensemble (ProtoRom-all5) & lemmas, diacritics stripped & 50.00 & 0.820 & 0.130 & 0.828 \\
+\bottomrule
+\end{tabular}

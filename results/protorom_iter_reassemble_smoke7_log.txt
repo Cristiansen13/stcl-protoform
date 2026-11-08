@@ -1,0 +1,25 @@
+re-ranking 120 round-0 reconstructions from predictions_dev_tta.jsonl...
+== dev, start round4, nbest 5, doublets True: it 0: 120 sets (0 new), pairs 2629 (cand. recall 93.2; P 93.8 R 48.2 F1 63.7 at 0.9; clustering at 0.7), B3F 75.4 (P 90.7 R 64.5), exact 25.7%, mixed 20.8%, set acc 50.8, word acc 62.50 (mixed 22.0, partial 68.3, complete 78.9)
+    sweep [nbest 1]: 2632 candidates (0 same-language), recall cross 97.5 same 0.0 all 93.2; thr 0.35, pairwise F1 84.8 (P 89.5 R 80.7 at 0.55), B3F 88.3 (P 96.8 R 81.2), exact 68.6%  [25s]
+    sweep [nbest 5]: 2639 candidates (0 same-language), recall cross 97.7 same 0.0 all 93.3; thr 0.1, pairwise F1 85.7 (P 90.6 R 81.3 at 0.4), B3F 88.4 (P 96.6 R 81.5), exact 68.6%  [13s]
+    sweep [nbest 1, doublets]: 3214 candidates (582 same-language), recall cross 97.5 same 85.7 all 97.0; thr 0.1 / 0.7, pairwise F1 85.6 (P 85.7 R 85.4 at 0.15), B3F 93.0 (P 97.0 R 89.3), exact 72.9%  [14s]
+    sweep [nbest 5, doublets]: 3223 candidates (584 same-language), recall cross 97.7 same 85.7 all 97.1; thr 0.15 / 0.5, pairwise F1 86.4 (P 87.7 R 85.1 at 0.25), B3F 92.7 (P 95.7 R 90.0), exact 71.4%  [14s]
+  it 1: 3223 candidate pairs (613 positive; 584 same-language; recall cross 97.7 same 85.7), features in 0s
+    ablation [round-4 probability]: thr 0.1 / 0.5, pairwise F1 60.8 (P 87.5 R 46.6 at 0.8), B3F 81.3 (P 89.5 R 74.5), exact 45.7%
+    ablation [+ agreement of the set reconstructions]: thr 0.1 / 0.5, pairwise F1 74.8 (P 73.9 R 75.8 at 0.15), B3F 84.2 (P 89.1 R 79.9), exact 41.4%
+    ablation [+ derivability of each reflex from the other set]: thr 0.15 / 0.5, pairwise F1 86.2 (P 89.0 R 83.5 at 0.35), B3F 91.6 (P 96.6 R 87.0), exact 70.0%
+    ablation [+ the current sets (all round-6 features)]: thr 0.1 / 0.6, pairwise F1 84.3 (P 86.5 R 82.3 at 0.3), B3F 91.0 (P 95.2 R 87.0), exact 67.1%
+    ablation [+ the n-best lists and the surface distance (all features)]: thr 0.15 / 0.5, pairwise F1 86.4 (P 87.7 R 85.1 at 0.25), B3F 92.7 (P 95.7 R 90.0), exact 71.4%
+  decoded 52 sets in 96s (total 52)
+  it 1: 77 sets (52 new), pairs 3223 (cand. recall 97.1; P 87.7 R 85.1 F1 86.4 at 0.25; clustering at 0.15, doublets at 0.5), B3F 92.7 (P 95.7 R 90.0), exact 71.4%, mixed 9.1%, set acc 63.6, word acc 73.31 (mixed 44.4, partial 58.1, complete 83.3); 12 sets with a doublet  [180s]
+  it 2: 3213 candidate pairs (614 positive; 582 same-language; recall cross 97.8 same 85.7), features in 1s
+  decoded 10 sets in 13s (total 62)
+  it 2: 78 sets (11 new), pairs 3213 (cand. recall 97.3; P 89.4 R 86.5 F1 87.9 at 0.2; clustering at 0.15, doublets at 0.8), B3F 92.7 (P 95.7 R 89.9), exact 71.4%, mixed 9.0%, set acc 61.5, word acc 73.31 (mixed 44.4, partial 45.6, complete 86.2); 13 sets with a doublet  [29s]
+  best iteration on dev: 1 (word acc 73.31)
+dev done: 62 sets decoded beyond the cache; thresholds [0.15, 0.15] (doublets [0.5, 0.8]), 1 model(s) kept for the test
+re-ranking 120 round-0 reconstructions from predictions_test_tta.jsonl...
+== test, start round4, nbest 5, doublets True: it 0: 120 sets (0 new), pairs 2202 (cand. recall 93.9; P 91.2 R 47.2 F1 62.2 at 0.9; clustering at 0.7), B3F 72.8 (P 90.7 R 60.8), exact 16.2%, mixed 18.3%, set acc 51.7, word acc 64.29 (mixed 28.6, partial 62.3, complete 100.0)
+  it 1: 2730 candidate pairs (553 positive; 514 same-language; recall cross 97.4 same 85.7), features in 1s
+  decoded 62 sets in 29s (total 62)
+  it 1: 75 sets (62 new), pairs 2730 (cand. recall 97.0; P 89.1 R 88.6 F1 88.8 at 0.25; clustering at 0.15, doublets at 0.5), B3F 93.9 (P 96.1 R 91.9), exact 76.5%, mixed 6.7%, set acc 65.3, word acc 79.29 (mixed 43.5, partial 45.6, complete 93.0); 12 sets with a doublet  [30s]
+test done: 62 sets decoded beyond the cache

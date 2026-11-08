@@ -1,0 +1,163 @@
+$ C:\Python313\python.exe -X utf8 scripts/run_classic.py --dataset lalo_r3 --skip knn,logreg
+copy_Diaocao   dev acc   0.00 ped 2.136 | test acc   0.00 ped 2.112
+copy_Mangdi    dev acc   0.00 ped 2.152 | test acc   0.00 ped 2.104
+copy_Qingyun   dev acc   0.00 ped 2.120 | test acc   0.00 ped 1.912
+copy_Shuizhuping dev acc   0.00 ped 2.000 | test acc   0.00 ped 1.960
+copy_Xuzhang   dev acc   0.00 ped 2.064 | test acc   0.00 ped 2.104
+copy_Yangliu   dev acc   0.00 ped 2.104 | test acc   0.00 ped 2.152
+copy_Yijiacun  dev acc   0.00 ped 2.248 | test acc   0.00 ped 2.216
+majority       dev acc   0.00 ped 1.880 | test acc   0.00 ped 1.904
+  CRF[Diaocao] trained on 768 words, 86 labels, 11s
+  CRF[Mangdi] trained on 738 words, 88 labels, 12s
+  CRF[Qingyun] trained on 788 words, 92 labels, 13s
+  CRF[Shuizhuping] trained on 789 words, 97 labels, 15s
+  CRF[Xuzhang] trained on 753 words, 88 labels, 11s
+  CRF[Yangliu] trained on 720 words, 98 labels, 14s
+  CRF[Yijiacun] trained on 694 words, 87 labels, 12s
+crf            dev acc  52.00 ped 0.768 | test acc  58.40 ped 0.712
+  per-language CRF test acc: {'Diaocao': 41.0, 'Mangdi': 35.2, 'Qingyun': 56.3, 'Shuizhuping': 53.1, 'Xuzhang': 39.8, 'Yangliu': 43.3, 'Yijiacun': 36.3}
+saved results\lalo_r3\classic\metrics.json
+[exit 0]
+$ C:\Python313\python.exe -X utf8 -m protorec.train --model gru --out results/lalo_r3/gru_s0 --hidden 128 --d_model 128 --layers 1 --dropout 0.3 --lr 2e-3 --dataset lalo_r3 --epochs 80 --patience 15 --batch 16 --beam 5 --augment 0.3 --seed 0
+gru on lalo_r3: 507,440 params, vocab 176, train 1001, dev 125, test 125
+ep   1 loss 3.9610 dev acc 4.00 ped 2.3440 lr 1.0e-03 33s *
+ep   2 loss 2.1618 dev acc 5.60 ped 2.1120 lr 2.0e-03 16s *
+ep   3 loss 1.6957 dev acc 8.00 ped 2.0320 lr 1.6e-03 19s *
+ep   4 loss 1.4262 dev acc 13.60 ped 1.4880 lr 1.4e-03 17s *
+ep   5 loss 1.2392 dev acc 19.20 ped 1.3200 lr 1.3e-03 18s *
+ep   6 loss 1.0948 dev acc 23.20 ped 1.2640 lr 1.2e-03 19s *
+ep   7 loss 0.9906 dev acc 25.60 ped 1.2000 lr 1.1e-03 18s *
+ep   8 loss 0.9454 dev acc 32.00 ped 1.1280 lr 1.0e-03 19s *
+ep   9 loss 0.8845 dev acc 34.40 ped 1.0800 lr 9.4e-04 18s *
+ep  10 loss 0.8373 dev acc 40.80 ped 1.0160 lr 8.9e-04 21s *
+ep  11 loss 0.7659 dev acc 39.20 ped 1.0400 lr 8.5e-04 20s
+ep  12 loss 0.7307 dev acc 38.40 ped 0.9920 lr 8.2e-04 21s *
+ep  13 loss 0.7406 dev acc 44.00 ped 0.9040 lr 7.8e-04 8s *
+ep  14 loss 0.7139 dev acc 44.80 ped 0.9280 lr 7.6e-04 7s
+ep  15 loss 0.6790 dev acc 41.60 ped 0.9760 lr 7.3e-04 7s
+ep  16 loss 0.6522 dev acc 44.00 ped 0.8480 lr 7.1e-04 8s *
+ep  17 loss 0.6473 dev acc 44.00 ped 0.9200 lr 6.9e-04 8s
+ep  18 loss 0.6278 dev acc 46.40 ped 0.8560 lr 6.7e-04 7s
+ep  19 loss 0.6055 dev acc 46.40 ped 0.8800 lr 6.5e-04 22s
+ep  20 loss 0.6084 dev acc 41.60 ped 0.8880 lr 6.3e-04 26s
+ep  21 loss 0.5611 dev acc 47.20 ped 0.8800 lr 6.2e-04 26s
+ep  22 loss 0.5702 dev acc 47.20 ped 0.8560 lr 6.0e-04 26s
+ep  23 loss 0.5661 dev acc 45.60 ped 0.8800 lr 5.9e-04 27s
+ep  24 loss 0.5536 dev acc 46.40 ped 0.8560 lr 5.8e-04 20s
+ep  25 loss 0.5284 dev acc 44.80 ped 0.8800 lr 5.7e-04 7s
+ep  26 loss 0.5141 dev acc 47.20 ped 0.8880 lr 5.5e-04 8s
+ep  27 loss 0.5061 dev acc 45.60 ped 0.9120 lr 5.4e-04 8s
+ep  28 loss 0.4999 dev acc 48.00 ped 0.8400 lr 5.3e-04 8s *
+ep  29 loss 0.4916 dev acc 45.60 ped 0.9040 lr 5.3e-04 8s
+ep  30 loss 0.4826 dev acc 44.80 ped 0.9120 lr 5.2e-04 8s
+ep  31 loss 0.4659 dev acc 47.20 ped 0.8560 lr 5.1e-04 9s
+ep  32 loss 0.4535 dev acc 48.00 ped 0.8480 lr 5.0e-04 8s
+ep  33 loss 0.4486 dev acc 49.60 ped 0.8560 lr 4.9e-04 9s
+ep  34 loss 0.4573 dev acc 48.80 ped 0.8320 lr 4.9e-04 8s *
+ep  35 loss 0.4506 dev acc 48.00 ped 0.8480 lr 4.8e-04 6s
+ep  36 loss 0.4183 dev acc 50.40 ped 0.8160 lr 4.7e-04 6s *
+ep  37 loss 0.4309 dev acc 53.60 ped 0.7600 lr 4.6e-04 6s *
+ep  38 loss 0.4162 dev acc 54.40 ped 0.7760 lr 4.6e-04 7s
+ep  39 loss 0.4172 dev acc 51.20 ped 0.8480 lr 4.5e-04 7s
+ep  40 loss 0.3922 dev acc 53.60 ped 0.7760 lr 4.5e-04 9s
+ep  41 loss 0.4021 dev acc 49.60 ped 0.8000 lr 4.4e-04 8s
+ep  42 loss 0.3945 dev acc 50.40 ped 0.8080 lr 4.4e-04 11s
+ep  43 loss 0.3814 dev acc 52.00 ped 0.8080 lr 4.3e-04 6s
+ep  44 loss 0.3757 dev acc 52.00 ped 0.8000 lr 4.3e-04 7s
+ep  45 loss 0.3703 dev acc 51.20 ped 0.8160 lr 4.2e-04 6s
+ep  46 loss 0.3514 dev acc 50.40 ped 0.8080 lr 4.2e-04 7s
+ep  47 loss 0.3683 dev acc 52.00 ped 0.8240 lr 4.1e-04 6s
+ep  48 loss 0.3605 dev acc 51.20 ped 0.7920 lr 4.1e-04 7s
+ep  49 loss 0.3446 dev acc 51.20 ped 0.8240 lr 4.0e-04 6s
+ep  50 loss 0.3565 dev acc 52.00 ped 0.7920 lr 4.0e-04 6s
+ep  51 loss 0.3393 dev acc 52.80 ped 0.7840 lr 4.0e-04 6s
+ep  52 loss 0.3261 dev acc 50.40 ped 0.8320 lr 3.9e-04 6s
+early stopping
+dev {'n': 125, 'acc': 55.2, 'ped': 0.728, 'ned': 0.2353, 'bcfs': 0.6924, 'fer': 0.0668, 'cov@5': 73.6, 'cov@10': 73.6, 'decode_seconds': 6.1774}
+test {'n': 125, 'acc': 58.4, 'ped': 0.6, 'ned': 0.1967, 'bcfs': 0.7348, 'fer': 0.047, 'cov@5': 79.2, 'cov@10': 79.2, 'decode_seconds': 3.0014}
+[exit 0]
+$ C:\Python313\python.exe -X utf8 -m protorec.train --model transformer --out results/lalo_r3/transformer_s0 --d_model 128 --layers 2 --ff 256 --dropout 0.2 --lr 2e-3 --dataset lalo_r3 --epochs 80 --patience 15 --batch 16 --beam 5 --augment 0.3 --seed 0
+transformer on lalo_r3: 709,168 params, vocab 176, train 1001, dev 125, test 125
+ep   1 loss 4.3084 dev acc 4.00 ped 2.3440 lr 1.0e-03 18s *
+ep   2 loss 2.0421 dev acc 7.20 ped 1.9120 lr 2.0e-03 10s *
+ep   3 loss 1.3245 dev acc 16.00 ped 1.6400 lr 1.6e-03 9s *
+ep   4 loss 0.9975 dev acc 23.20 ped 1.2720 lr 1.4e-03 7s *
+ep   5 loss 0.8232 dev acc 31.20 ped 1.0960 lr 1.3e-03 6s *
+ep   6 loss 0.7384 dev acc 28.00 ped 1.2160 lr 1.2e-03 6s
+ep   7 loss 0.6988 dev acc 32.80 ped 1.1520 lr 1.1e-03 7s
+ep   8 loss 0.6442 dev acc 33.60 ped 1.0720 lr 1.0e-03 6s *
+ep   9 loss 0.6106 dev acc 44.00 ped 0.9520 lr 9.4e-04 8s *
+ep  10 loss 0.5724 dev acc 40.00 ped 1.0400 lr 8.9e-04 7s
+ep  11 loss 0.5635 dev acc 42.40 ped 0.9280 lr 8.5e-04 6s *
+ep  12 loss 0.5150 dev acc 44.00 ped 0.9280 lr 8.2e-04 8s *
+ep  13 loss 0.5305 dev acc 43.20 ped 0.8880 lr 7.8e-04 7s *
+ep  14 loss 0.5070 dev acc 40.80 ped 0.9440 lr 7.6e-04 7s
+ep  15 loss 0.4731 dev acc 41.60 ped 0.8640 lr 7.3e-04 8s *
+ep  16 loss 0.4784 dev acc 40.80 ped 0.9280 lr 7.1e-04 9s
+ep  17 loss 0.4724 dev acc 41.60 ped 0.9920 lr 6.9e-04 9s
+ep  18 loss 0.4623 dev acc 39.20 ped 0.9520 lr 6.7e-04 8s
+ep  19 loss 0.4157 dev acc 39.20 ped 0.9760 lr 6.5e-04 8s
+ep  20 loss 0.4242 dev acc 40.80 ped 0.8880 lr 6.3e-04 8s
+ep  21 loss 0.4135 dev acc 46.40 ped 0.8800 lr 6.2e-04 7s
+ep  22 loss 0.4026 dev acc 43.20 ped 0.9440 lr 6.0e-04 8s
+ep  23 loss 0.4148 dev acc 43.20 ped 0.9120 lr 5.9e-04 8s
+ep  24 loss 0.3924 dev acc 42.40 ped 0.8720 lr 5.8e-04 8s
+ep  25 loss 0.3856 dev acc 45.60 ped 0.8640 lr 5.7e-04 8s *
+ep  26 loss 0.3838 dev acc 47.20 ped 0.8560 lr 5.5e-04 7s *
+ep  27 loss 0.3817 dev acc 44.80 ped 0.9040 lr 5.4e-04 7s
+ep  28 loss 0.3698 dev acc 45.60 ped 0.9040 lr 5.3e-04 7s
+ep  29 loss 0.3713 dev acc 44.80 ped 0.9120 lr 5.3e-04 12s
+ep  30 loss 0.3688 dev acc 44.00 ped 0.9200 lr 5.2e-04 10s
+ep  31 loss 0.3477 dev acc 42.40 ped 0.9520 lr 5.1e-04 8s
+ep  32 loss 0.3614 dev acc 40.00 ped 1.0000 lr 5.0e-04 8s
+ep  33 loss 0.3328 dev acc 43.20 ped 0.9120 lr 4.9e-04 8s
+ep  34 loss 0.3253 dev acc 43.20 ped 0.9920 lr 4.9e-04 9s
+ep  35 loss 0.3427 dev acc 44.80 ped 0.8800 lr 4.8e-04 8s
+ep  36 loss 0.3219 dev acc 42.40 ped 0.9520 lr 4.7e-04 8s
+ep  37 loss 0.3329 dev acc 44.80 ped 0.8960 lr 4.6e-04 9s
+ep  38 loss 0.3113 dev acc 43.20 ped 0.9840 lr 4.6e-04 8s
+ep  39 loss 0.3162 dev acc 40.00 ped 0.9760 lr 4.5e-04 8s
+ep  40 loss 0.2957 dev acc 44.00 ped 0.9280 lr 4.5e-04 7s
+ep  41 loss 0.3042 dev acc 43.20 ped 0.9600 lr 4.4e-04 7s
+early stopping
+dev {'n': 125, 'acc': 47.2, 'ped': 0.832, 'ned': 0.27, 'bcfs': 0.6633, 'fer': 0.0713, 'cov@5': 70.4, 'cov@10': 70.4, 'decode_seconds': 10.2825}
+test {'n': 125, 'acc': 54.4, 'ped': 0.656, 'ned': 0.2127, 'bcfs': 0.7137, 'fer': 0.0601, 'cov@5': 83.2, 'cov@10': 83.2, 'decode_seconds': 7.2352}
+[exit 0]
+$ C:\Python313\python.exe -X utf8 scripts/ensemble_decode.py --runs results/lalo_r3/gru_s0 --out results/lalo_r3/gru_tta --dataset lalo_r3 --orders 5
+dev {'n': 125, 'acc': 56.0, 'ped': 0.736, 'ned': 0.2393, 'bcfs': 0.6901, 'fer': 0.0726, 'cov@5': 75.2, 'cov@10': 79.2, 'decode_seconds': 32.8087}
+test {'n': 125, 'acc': 57.6, 'ped': 0.608, 'ned': 0.1993, 'bcfs': 0.7311, 'fer': 0.0502, 'cov@5': 80.0, 'cov@10': 84.0, 'decode_seconds': 17.9136}
+[exit 0]
+$ C:\Python313\python.exe -X utf8 scripts/ensemble_decode.py --runs results/lalo_r3/gru_s0,results/lalo_r3/transformer_s0 --out results/lalo_r3/ens2 --dataset lalo_r3 --orders 5
+dev {'n': 125, 'acc': 54.4, 'ped': 0.76, 'ned': 0.246, 'bcfs': 0.7013, 'fer': 0.0872, 'cov@5': 76.8, 'cov@10': 76.8, 'decode_seconds': 100.7139}
+test {'n': 125, 'acc': 59.2, 'ped': 0.576, 'ned': 0.1853, 'bcfs': 0.7482, 'fer': 0.0527, 'cov@5': 86.4, 'cov@10': 87.2, 'decode_seconds': 92.8829}
+[exit 0]
+$ C:\Python313\python.exe -X utf8 scripts/rerank_crf.py --dataset lalo_r3 --run results/lalo_r3/gru_tta --crf results/lalo_r3/classic/crf.pkl --suffix _tta --n_cands 10
+scoring dev candidates with the CRFs...
+lambda=0    mu=0    dev acc 56.00 ped 0.736
+lambda=0.1  mu=0    dev acc 55.20 ped 0.752
+lambda=0.2  mu=0    dev acc 53.60 ped 0.752
+lambda=0.3  mu=0    dev acc 53.60 ped 0.760
+lambda=0.5  mu=0    dev acc 53.60 ped 0.744
+lambda=0.7  mu=0    dev acc 56.00 ped 0.672
+lambda=1    mu=0    dev acc 53.60 ped 0.696
+lambda=1.5  mu=0    dev acc 52.80 ped 0.696
+lambda=2    mu=0    dev acc 52.00 ped 0.736
+lambda=3    mu=0    dev acc 51.20 ped 0.744
+scoring test candidates with the CRFs...
+TEST: base acc 57.60 ped 0.608 -> reranked (lambda=0.7) acc 60.80 ped 0.568
+[exit 0]
+$ C:\Python313\python.exe -X utf8 scripts/rerank_crf.py --dataset lalo_r3 --run results/lalo_r3/ens2 --crf results/lalo_r3/classic/crf.pkl --suffix _tta --n_cands 10
+scoring dev candidates with the CRFs...
+lambda=0    mu=0    dev acc 54.40 ped 0.760
+lambda=0.1  mu=0    dev acc 56.00 ped 0.728
+lambda=0.2  mu=0    dev acc 54.40 ped 0.752
+lambda=0.3  mu=0    dev acc 53.60 ped 0.744
+lambda=0.5  mu=0    dev acc 54.40 ped 0.712
+lambda=0.7  mu=0    dev acc 54.40 ped 0.704
+lambda=1    mu=0    dev acc 53.60 ped 0.704
+lambda=1.5  mu=0    dev acc 52.80 ped 0.720
+lambda=2    mu=0    dev acc 52.80 ped 0.728
+lambda=3    mu=0    dev acc 52.00 ped 0.712
+scoring test candidates with the CRFs...
+TEST: base acc 59.20 ped 0.576 -> reranked (lambda=0.1) acc 61.60 ped 0.544
+[exit 0]

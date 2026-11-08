@@ -1,0 +1,42 @@
+\begin{tabular}{lrrrrrl}
+\toprule
+System (ProtoRom) & Dev ACC & Test ACC & PED & Cov@5 & Cov@10 & \\
+\midrule
+\multicolumn{7}{l}{\emph{Models (beam 5, canonical reflex order)}} \\
+augmented GRU, seed 0 (round 1) & 69.31 & 65.91 & 0.642 & 82.9 & 82.9 &  \\
+augmented GRU with copy mechanism (pointer-generator), seed 0 & 68.36 & 65.60 & 0.636 & 83.0 & 83.0 &  \\
+augmented GRU, seed 0 continued for 10 epochs (lr $10^{-3}$) & 70.83 & 67.70 & 0.632 & 84.4 & 84.4 &  \\
+decoding ensemble of the 3 augmented GRU seeds (mean log-probability) & 74.92 & 69.97 & 0.550 & 85.6 & 85.6 &  \\
+\midrule
+\multicolumn{7}{l}{\emph{Test-time augmentation (6 reflex orders, fused 10-best)}} \\
+augmented GRU, seed 0, TTA & 70.25 & 67.60 & 0.583 & 83.9 & 86.5 &  \\
+augmented GRU, seed 1, TTA & 70.15 & 67.07 & 0.652 & 83.1 & 85.9 &  \\
+augmented GRU, seed 2, TTA & 66.16 & 62.80 & 0.690 & 79.3 & 82.1 &  \\
+copy GRU, TTA & 69.41 & 67.86 & 0.569 & 84.3 & 87.1 &  \\
+continued GRU, TTA & 72.77 & 69.34 & 0.583 & 85.9 & 88.9 &  \\
+3-seed decoding ensemble, TTA & 75.18 & 71.50 & 0.506 & 86.6 & 88.9 &  \\
+4-model decoding ensemble (continued seed 0, seeds 1, 2, copy GRU), TTA & 76.13 & 72.55 & 0.481 & 87.8 & 90.0 &  \\
+mixed decoding ensemble (3 GRU seeds + augmented Transformer), TTA & 76.50 & 72.18 & 0.488 & 88.6 & 90.7 &  \\
+5-model decoding ensemble (continued seed 0, seeds 1, 2, copy GRU, Transformer), TTA & 77.44 & 72.97 & 0.465 & 88.9 & 90.8 &  \\
+\midrule
+\multicolumn{7}{l}{\emph{Re-ranking of the fused 10-best (5-best for the models without TTA)}} \\
+augmented GRU, seed 0, TTA + CRF + lexicon re-ranking ($\lambda$=0.5, $\mu$=8) & -- & \textbf{77.45} & 0.410 & -- & -- & beam 67.60, CRF only 72.60 \\
+augmented GRU, seed 1, TTA + CRF + lexicon re-ranking ($\lambda$=0.7, $\mu$=12) & -- & \textbf{77.50} & 0.406 & -- & -- & beam 67.07, CRF only 72.34 \\
+augmented GRU, seed 2, TTA + CRF + lexicon re-ranking ($\lambda$=0.5, $\mu$=8) & -- & \textbf{74.60} & 0.458 & -- & -- & beam 62.80, CRF only 68.97 \\
+copy GRU, TTA + CRF + lexicon re-ranking ($\lambda$=0.5, $\mu$=12) & -- & \textbf{78.08} & 0.395 & -- & -- & beam 67.86, CRF only 72.18 \\
+continued GRU, TTA + CRF + lexicon re-ranking ($\lambda$=0.7, $\mu$=12) & -- & \textbf{78.66} & 0.388 & -- & -- & beam 69.34, CRF only 73.45 \\
+3-seed decoding ensemble, TTA + CRF + lexicon re-ranking ($\lambda$=0.3, $\mu$=6) & -- & \textbf{78.98} & 0.369 & -- & -- & beam 71.50, CRF only 73.13 \\
+4-model decoding ensemble, TTA + CRF + lexicon re-ranking ($\lambda$=0.7, $\mu$=12) & -- & \textbf{80.08} & 0.336 & -- & -- & beam 72.55, CRF only 74.18 \\
+mixed decoding ensemble, TTA + CRF + lexicon re-ranking ($\lambda$=0.3, $\mu$=8) & -- & \textbf{80.82} & 0.322 & -- & -- & beam 72.18, CRF only 74.29 \\
+5-model decoding ensemble, TTA + CRF + lexicon re-ranking ($\lambda$=0.3, $\mu$=6) & -- & \textbf{80.82} & 0.327 & -- & -- & beam 72.97, CRF only 74.66 \\
+augmented Transformer + CRF + lexicon re-ranking ($\lambda$=0.3, $\mu$=6) & -- & \textbf{76.03} & 0.431 & -- & -- & beam 63.65, CRF only 69.81 \\
+word-form GRU + CRF + lexicon re-ranking ($\lambda$=0.3, $\mu$=6) & -- & \textbf{75.50} & 0.453 & -- & -- & beam 66.70, CRF only 70.28 \\
+\midrule
+\multicolumn{7}{l}{\emph{System combinations (majority vote)}} \\
+majority of 3 GRU seeds (tie: seed 0) & -- & 78.66 & 0.386 & -- & -- & \\
+majority of all 13 systems (tie: 3-seed decoding ensemble) & -- & 80.35 & 0.337 & -- & -- & \\
+majority of 10 strongest systems (tie: 3-seed decoding ensemble) & -- & 80.51 & 0.336 & -- & -- & \\
+majority of 12 neural systems (tie: 3-seed decoding ensemble) & -- & 80.30 & 0.337 & -- & -- & \\
+oracle of all systems & -- & 90.09 & 0.185 & -- & -- & \\
+\bottomrule
+\end{tabular}
