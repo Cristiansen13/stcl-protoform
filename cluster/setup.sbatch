@@ -23,12 +23,15 @@ apptainer exec --nv "$SIF" bash -lc '
 set -e
 python3 --version
 python3 -c "import torch; print(\"torch\", torch.__version__, \"cuda\", torch.cuda.is_available(), torch.cuda.get_device_name(0) if torch.cuda.is_available() else \"-\")"
-[ -x .venv/bin/python ] || python3 -m venv --system-site-packages .venv
+# the container has no ensurepip: a venv without pip that sees the packages of the container, pip included
+if [ ! -f .venv/.ready ]; then rm -rf .venv; python3 -m venv --without-pip --system-site-packages .venv; fi
 . .venv/bin/activate
-pip install --no-cache-dir -q "numpy>=1.26" "pandas>=2.0" "scikit-learn>=1.4" "sklearn-crfsuite>=0.5" \
+python -m pip --version
+python -m pip install --no-cache-dir -q "numpy>=1.26" "pandas>=2.0" "scikit-learn>=1.4" "sklearn-crfsuite>=0.5" \
     "python-crfsuite>=0.9.10" "editdistance>=0.8" "panphon>=0.21" "lingpy==2.6.14" "lingrex==1.4.2" \
     "python-igraph>=0.11" "matplotlib>=3.8" "tqdm>=4.66" "requests>=2.31" pytest
-pip list 2>/dev/null | grep -i -E "^(torch|numpy|scikit-learn|lingpy|lingrex|python-crfsuite|igraph|python-igraph|panphon|editdistance) "
+touch .venv/.ready
+python -m pip list 2>/dev/null | grep -i -E "^(torch|numpy|scikit-learn|lingpy|lingrex|python-crfsuite|igraph|python-igraph|panphon|editdistance) "
 export PYTHONPATH=src:scripts
 echo "=== tests"
 python -X utf8 -m pytest tests -q 2>&1 | tail -3
