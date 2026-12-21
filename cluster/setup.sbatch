@@ -27,7 +27,7 @@ python3 -c "import torch; print(\"torch\", torch.__version__, \"cuda\", torch.cu
 if [ ! -f .venv/.ready ]; then rm -rf .venv; python3 -m venv --without-pip --system-site-packages .venv; fi
 . .venv/bin/activate
 python -m pip --version
-python -m pip install --no-cache-dir -q "numpy>=1.26" "pandas>=2.0" "scikit-learn>=1.4" "sklearn-crfsuite>=0.5" \
+python -m pip install --no-cache-dir -q "numpy>=1.26" "pandas>=2.0" "scikit-learn==1.7.2" "sklearn-crfsuite>=0.5" \
     "python-crfsuite>=0.9.10" "editdistance>=0.8" "panphon>=0.21" "lingpy==2.6.14" "lingrex==1.4.2" \
     "python-igraph>=0.11" "matplotlib>=3.8" "tqdm>=4.66" "requests>=2.31" pytest
 touch .venv/.ready

@@ -1,7 +1,7 @@
 #!/bin/bash
 # Run any project command on one A100, inside the shared torch container with the project venv.
-#   ssh fep "sbatch --job-name=r13 stcl/cluster/run.sbatch python -X utf8 scripts/sca_chain.py --family bai"
-#   ssh fep "sbatch --time=08:00:00 stcl/cluster/run.sbatch python -X utf8 -m protorec.train --dataset protorom_raw ..."
+#   ssh fep "sbatch --job-name=wikihan --time=02:00:00 stcl/cluster/run.sbatch cluster/jobs/wikihan_gru_gpu.sh"
+#   (a job file under cluster/jobs/, relative to ~/stcl; or the command itself as arguments)
 # PROTOREC_DEVICE=cuda moves every model and batch to the GPU (scripts without a --device flag too).
 # Limits: 2 jobs per user at a time, 12 h per job.
 #SBATCH --job-name=stcl
@@ -22,6 +22,8 @@ export APPTAINERENV_PROTOREC_THREADS="$SLURM_CPUS_PER_TASK"
 export APPTAINERENV_PROTOREC_DEVICE="${PROTOREC_DEVICE:-cuda}"
 export APPTAINERENV_PYTHONPATH=src:scripts
 echo "node=$(hostname) job=$SLURM_JOB_ID cmd: $*"
+# a single argument naming a job file (cluster/jobs/*.sh) runs that file; anything else runs as given
+if [ "$#" -eq 1 ] && [ -f "$1" ]; then set -- bash -e "$1"; fi
 apptainer exec --nv "$SIF" bash -c '. .venv/bin/activate && exec "$@"' _ "$@"
 rc=$?
 echo "=== done (exit $rc) ==="
