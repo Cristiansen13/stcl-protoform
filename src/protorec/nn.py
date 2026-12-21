@@ -29,6 +29,37 @@ from .data import CognateSet, Vocab
 
 
 # --------------------------------------------------------------------------- #
+# Device: CPU by default (every result of rounds 0-12); PROTOREC_DEVICE=cuda|auto
+# or set_device() (train/scripts --device) moves models and batches to a GPU.
+# --------------------------------------------------------------------------- #
+def resolve_device(name: str | None) -> torch.device:
+    name = (name or "cpu").lower()
+    if name == "auto":
+        name = "cuda" if torch.cuda.is_available() else "cpu"
+    return torch.device(name)
+
+
+import os as _os
+DEVICE = resolve_device(_os.environ.get("PROTOREC_DEVICE"))
+
+
+def set_device(name: str | None) -> torch.device:
+    global DEVICE
+    DEVICE = resolve_device(name)
+    return DEVICE
+
+
+def get_device() -> torch.device:
+    return DEVICE
+
+
+def load_weights(model, path):
+    """Load a state dict saved on any device and move the model to DEVICE."""
+    model.load_state_dict(torch.load(path, map_location=DEVICE))
+    return model.to(DEVICE)
+
+
+# --------------------------------------------------------------------------- #
 # Encoding cognate sets as tensors
 # --------------------------------------------------------------------------- #
 def encode_set(s: CognateSet, vocab: Vocab, langs: list[str], drop_langs=()):
@@ -60,7 +91,10 @@ def collate(items, pad_id: int):
         lang[i, :len(l)] = torch.tensor(l)
         pos[i, :len(p)] = torch.tensor(p)
         tgt[i, :len(t)] = torch.tensor(t)
-    return {"src": src, "lang": lang, "pos": pos, "tgt": tgt, "src_mask": src != pad_id}
+    batch = {"src": src, "lang": lang, "pos": pos, "tgt": tgt, "src_mask": src != pad_id}
+    if DEVICE.type != "cpu":
+        batch = {k: v.to(DEVICE, non_blocking=True) for k, v in batch.items()}
+    return batch
 
 
 def panphon_matrix(vocab: Vocab) -> torch.Tensor:
@@ -363,9 +397,10 @@ def greedy_decode(model, batch, max_len: int = 40):
     memory = model.encode(batch)
     state = model.init_state(memory)
     B = batch["src"].size(0)
-    y = torch.full((B,), model.vocab.bos, dtype=torch.long)
+    dev = batch["src"].device
+    y = torch.full((B,), model.vocab.bos, dtype=torch.long, device=dev)
     outs, attns = [], []
-    done = torch.zeros(B, dtype=torch.bool)
+    done = torch.zeros(B, dtype=torch.bool, device=dev)
     for _ in range(max_len):
         lp, state, a = model.step(memory, state, y)
         y = lp.argmax(-1)
@@ -376,7 +411,7 @@ def greedy_decode(model, batch, max_len: int = 40):
         if done.all():
             break
     ids = torch.stack(outs, 1).tolist()
-    att = torch.stack(attns, 1) if attns else None
+    att = torch.stack(attns, 1).cpu() if attns else None
     return ids, att
 
 
@@ -389,8 +424,9 @@ def beam_search(model, batch, beam: int = 5, max_len: int = 40, alpha: float = 0
     vocab = model.vocab
     memory = model.expand_memory(model.encode(batch), beam)
     state = model.init_state(memory)
-    y = torch.full((beam,), vocab.bos, dtype=torch.long)
-    scores = torch.full((beam,), float("-inf"))
+    dev = batch["src"].device
+    y = torch.full((beam,), vocab.bos, dtype=torch.long, device=dev)
+    scores = torch.full((beam,), float("-inf"), device=dev)
     scores[0] = 0.0
     seqs = [[] for _ in range(beam)]
     finished: list[tuple[list[int], float]] = []
@@ -423,10 +459,10 @@ def beam_search(model, batch, beam: int = 5, max_len: int = 40, alpha: float = 0
             new_scores.append(float("-inf"))
             new_seqs.append([])
             src_idx.append(0)
-        idx = torch.tensor(src_idx)
+        idx = torch.tensor(src_idx, device=dev)
         state = model.reorder(state, idx)
-        y = torch.tensor(new_y)
-        scores = torch.tensor(new_scores)
+        y = torch.tensor(new_y, device=dev)
+        scores = torch.tensor(new_scores, device=dev)
         seqs = new_seqs
         if len(finished) >= beam and max(f[1] for f in finished) > scores.max().item():
             break

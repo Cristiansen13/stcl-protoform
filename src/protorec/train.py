@@ -22,7 +22,7 @@ import torch.nn.functional as F
 
 from .data import DATASETS, CognateSet, Vocab, read_split, read_splits
 from .metrics import evaluate
-from .nn import MODELS, beam_search, collate, encode_set, greedy_decode, panphon_matrix
+from .nn import MODELS, beam_search, collate, encode_set, greedy_decode, get_device, load_weights, panphon_matrix, set_device
 
 import os as _os
 if _os.environ.get("PROTOREC_THREADS"):
@@ -103,6 +103,8 @@ def lr_at(step: int, warmup: int, base: float) -> float:
 
 
 def train(args):
+    if getattr(args, "device", None):
+        print("device:", set_device(args.device))
     set_seed(args.seed)
     info = DATASETS[args.dataset]
     langs = info["langs"]
@@ -130,6 +132,7 @@ def train(args):
     model = Model(vocab, len(langs), d_emb=args.d_model, hidden=args.hidden, layers=args.layers,
                   d_model=args.d_model, nhead=args.heads, enc_layers=args.layers, dec_layers=args.layers,
                   ff=args.ff, dropout=args.dropout, phon=phon, copy=args.copy)
+    model.to(get_device())
     n_params = sum(p.numel() for p in model.parameters())
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -140,7 +143,7 @@ def train(args):
                       d_model=args.d_model, nhead=args.heads, enc_layers=args.layers, dec_layers=args.layers,
                       ff=args.ff, dropout=args.dropout, phon=panphon_matrix(vocab) if args.phon else None,
                       copy=args.copy)
-        model.load_state_dict(torch.load(out / "model.pt"))
+        load_weights(model, out / "model.pt")
         results = {"eval_only": True}
         for split in ("dev", "test"):
             sets = splits[split]
@@ -155,7 +158,7 @@ def train(args):
         (out / f"metrics_beam{args.beam}_alpha{args.alpha:g}.json").write_text(json.dumps(results, indent=1), encoding="utf-8")
         return results
     if args.init:  # continue training from a checkpoint (second training stage under the CPU budget)
-        model.load_state_dict(torch.load(args.init))
+        load_weights(model, args.init)
         print("initialised weights from", args.init)
     vocab.save(out / "vocab.json")
     cfg = vars(args) | {"n_params": n_params, "vocab_size": len(vocab), "langs": langs}
@@ -219,7 +222,7 @@ def train(args):
     train_seconds = time.time() - t_start
 
     # ------------------------------------------------------------- final eval
-    model.load_state_dict(torch.load(out / "model.pt"))
+    load_weights(model, out / "model.pt")
     results = {"best_epoch": best["epoch"], "train_seconds": train_seconds, "n_params": n_params}
     for split in ("dev", "test"):
         sets = splits[split]
@@ -263,6 +266,8 @@ def build_parser():
     p.add_argument("--model", default="transformer", choices=list(MODELS))
     p.add_argument("--out", default=None)
     p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--device", default=None,
+                   help="cpu (default, or PROTOREC_DEVICE), cuda, cuda:N or auto")
     p.add_argument("--d_model", type=int, default=128)
     p.add_argument("--hidden", type=int, default=256)
     p.add_argument("--layers", type=int, default=3)

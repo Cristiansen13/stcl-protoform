@@ -28,7 +28,7 @@ sys.path.insert(0, str(ROOT / "src"))
 FIG = ROOT / "paper" / "figures"
 
 from protorec.data import DATASETS, Vocab, read_splits  # noqa: E402
-from protorec.nn import MODELS, collate, encode_set, greedy_decode, panphon_matrix  # noqa: E402
+from protorec.nn import MODELS, collate, encode_set, greedy_decode, load_weights, panphon_matrix  # noqa: E402
 
 plt.rcParams.update({"font.size": 8, "figure.dpi": 150, "savefig.bbox": "tight",
                      # fallback fonts so that IPA and the CJK tone tokens of Middle Chinese render
@@ -46,7 +46,7 @@ def load_run(run: Path):
     model = Model(vocab, len(langs), d_emb=cfg["d_model"], hidden=cfg["hidden"], layers=cfg["layers"],
                   d_model=cfg["d_model"], nhead=cfg["heads"], enc_layers=cfg["layers"], dec_layers=cfg["layers"],
                   ff=cfg["ff"], dropout=cfg["dropout"], phon=phon, copy=cfg.get("copy", False))
-    model.load_state_dict(torch.load(run / "model.pt"))
+    load_weights(model, run / "model.pt")
     model.eval()
     return cfg, vocab, langs, model
 
@@ -89,7 +89,7 @@ def attention_figure(run: Path, n_examples: int, out: Path, only_correct: bool =
 def language_dendrogram(run: Path, ax):
     from scipy.cluster.hierarchy import dendrogram, linkage
     cfg, vocab, langs, model = load_run(run)
-    E = model.emb.lang.weight.detach().numpy()
+    E = model.emb.lang.weight.detach().cpu().numpy()
     E = E / np.linalg.norm(E, axis=1, keepdims=True)
     Z = linkage(E, method="average", metric="cosine")
     dendrogram(Z, labels=langs, ax=ax, leaf_font_size=7, leaf_rotation=45 if len(langs) > 6 else 0)
@@ -108,7 +108,7 @@ def token_dendrogram(run: Path, ax, max_tokens: int = 40):
             freq.update(d)
     toks = [t for t, _ in freq.most_common() if t in vocab.stoi and not t.startswith("<")][:max_tokens]
     ids = [vocab.stoi[t] for t in toks]
-    E = model.emb.tok.weight.detach().numpy()[ids]
+    E = model.emb.tok.weight.detach().cpu().numpy()[ids]
     E = E / np.linalg.norm(E, axis=1, keepdims=True)
     Z = linkage(E, method="average", metric="cosine")
     import unicodedata

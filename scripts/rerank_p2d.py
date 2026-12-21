@@ -27,7 +27,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from protorec.data import DATASETS, CognateSet, Vocab  # noqa: E402
 from protorec.metrics import evaluate  # noqa: E402
-from protorec.nn import MODELS, collate, encode_set, panphon_matrix  # noqa: E402
+from protorec.nn import MODELS, collate, encode_set, load_weights, panphon_matrix  # noqa: E402
 
 sys.path.insert(0, str(ROOT / "scripts"))
 from rerank_crf import crf_scores, load_preds  # noqa: E402
@@ -42,7 +42,7 @@ def load_model(run: Path):
                                  d_model=cfg["d_model"], nhead=cfg["heads"], enc_layers=cfg["layers"],
                                  dec_layers=cfg["layers"], ff=cfg["ff"], dropout=cfg["dropout"],
                                  phon=panphon_matrix(vocab) if cfg.get("phon") else None, copy=cfg.get("copy", False))
-    model.load_state_dict(torch.load(run / "model.pt"))
+    load_weights(model, run / "model.pt")
     model.eval()
     return model, vocab, langs
 

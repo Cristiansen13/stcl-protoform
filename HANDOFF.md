@@ -116,16 +116,24 @@ words, not the sets.
 
 ## 3. First things on the GPU machine
 
-1. **Add a device option.** `protorec.train` and the decoders have no
-   `--device`; tensors are created on the CPU and the model is never moved
-   (`nn.py` only reads `.device` of existing tensors). Add `--device`
-   (default `cuda` if available) to `src/protorec/train.py` (model, batches,
-   the beam search in `nn.py`), to `scripts/ensemble_decode.py`,
-   `scripts/tta_decode.py`, `scripts/rerank_p2d.py` and to
-   `iterate_cognates.Decoder` / `decode_orders` (the chains decode through it);
-   keep `PROTOREC_THREADS` for the CPU path. Smoke-test with
-   `python -m protorec.train --dataset wikihan --model gru --epochs 2 --limit 200`
-   and `python scripts/families_cognates.py --family purus --limit 5`.
+1. **Device option — done 2026-12-21.** `nn.py` holds one device (`DEVICE`,
+   from `PROTOREC_DEVICE` = `cpu` (default) | `cuda` | `cuda:N` | `auto`, or
+   `set_device()`); `collate` moves batches there, the greedy and beam decoders
+   create their tensors on the batch's device, and every model load goes
+   through `nn.load_weights` (`map_location` + `.to`): `train.py` (also
+   `--device`), `app.load_neural` (hence `ensemble_decode`, `tta_decode`,
+   `iterate_cognates.Decoder` and the chains), `explain.py`, `rerank_p2d.py`.
+   The CPU default leaves every earlier number unchanged (53 tests pass).
+   **The cluster** is the UPB one (`ssh fep`; guide
+   `C:\Users\User\UPB_CLUSTER_GUIDE.md`): nothing runs on the login node,
+   everything is a SLURM job; the key allows only job control, file reading
+   and scp. `cluster/pack.sh full|code` builds the bundle (`full` = tracked
+   files + the slim `external/` the chains read), `cluster/unpack.sbatch`
+   unpacks it into `~/stcl` in a CPU job, `cluster/setup.sbatch` builds
+   `~/stcl/.venv` on `torch-2.13.sif`, runs the tests and a GPU smoke
+   training, `cluster/run.sbatch <command>` runs any command on one A100
+   with `PROTOREC_DEVICE=cuda`. Home quota 50 GB (44 used on 2026-12-21);
+   2 jobs per user, 12 h per job.
 2. **Run the test suite** (53 tests) before and after.
 3. **Re-establish one number** end to end on the GPU (e.g. the WikiHan GRU at
    20 epochs, 54.4) to confirm that device changes nothing but speed.

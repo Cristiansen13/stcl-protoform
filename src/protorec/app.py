@@ -19,7 +19,7 @@ import torch
 
 from .align import center_star_msa, msa_majority
 from .data import DATASETS, ROOT, Vocab, tokenize_ipa, tokenize_orth, CognateSet
-from .nn import MODELS, beam_search, collate, encode_set, greedy_decode, panphon_matrix
+from .nn import MODELS, beam_search, collate, encode_set, greedy_decode, load_weights, panphon_matrix
 
 RES = ROOT / "results"
 
@@ -34,7 +34,7 @@ def load_neural(run: Path):
     model = MODELS[cfg["model"]](vocab, len(langs), d_emb=cfg["d_model"], hidden=cfg["hidden"], layers=cfg["layers"],
                                  d_model=cfg["d_model"], nhead=cfg["heads"], enc_layers=cfg["layers"],
                                  dec_layers=cfg["layers"], ff=cfg["ff"], dropout=cfg["dropout"], phon=phon, copy=cfg.get("copy", False))
-    model.load_state_dict(torch.load(run / "model.pt"))
+    load_weights(model, run / "model.pt")
     model.eval()
     return cfg, vocab, langs, model
 
