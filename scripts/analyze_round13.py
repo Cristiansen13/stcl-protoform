@@ -62,6 +62,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tags", default="r13_words,r13_bcubed")
     ap.add_argument("--out", default="results/round13_summary.json")
+    ap.add_argument("--tex", action="store_true", help="also write paper/tables/slot_word.tex")
     a = ap.parse_args()
     tags = a.tags.split(",")
     summary = {}
@@ -95,6 +96,49 @@ def main():
     out = ROOT / a.out
     out.write_text(json.dumps(summary, indent=1, default=dict), encoding="utf-8")
     print("\nwrote", out.relative_to(ROOT))
+    if a.tex:
+        write_tex()
+
+
+LABEL = {"all": "+ CRF (round 8)", "sca": "SCA distance alone (round 12)", "slot_surface": "slot-trained, surface",
+         "slot_nocrf": "slot-trained, + PMI", "slot": "slot-trained, + PMI + CRF + distances",
+         "slot_is": "\\quad same, in-sample CRF / PMI"}
+
+
+def write_tex(path: str = "paper/tables/slot_word.tex"):
+    """paper/tables/slot_word.tex: the round-13 first stages (from r13_bcubed: B3F thresholds) and the chains of
+    rounds 8, 12 and 13 (B3F, words right), the gold-set words as the ceiling."""
+    fam = [(f, f.capitalize()) for f in FAMILIES]
+    base = lambda f: ROOT / "results" / "families_iter" / f
+    C = {t: {f: chain(base(f) / f"{t}.json") for f, _ in fam}
+         for t in ("con_all", R12, "r13_bcubed", "r13_words", "r13_fixed_slot", "r13_fixed_slot_is")}
+    S = C["r13_bcubed"]
+    cell = lambda x: "--" if x is None else f"{x:.1f}"
+    L = [r"\begin{tabular}{llrrrrr}", r"\toprule", r"measure & system & Purus & Karen & Bai & Lalo & Burmish \\", r"\midrule"]
+
+    def row(m, s, fn):
+        L.append(f"{m} & {s} & " + " & ".join(fn(f) for f, _ in fam) + r" \\")
+    for key, m in (("b3f", r"first stage, B$^3$F"), ("words", "first stage, words right")):
+        for i, v in enumerate(VARIANTS):
+            row(m if i == 0 else "", LABEL[v], lambda f, v=v, key=key: cell((S[f] or {}).get("variants", {}).get(v, {}).get(key)))
+        L.append(r"\midrule")
+    L.append(r"\multicolumn{2}{l}{chosen on dev (re-splits)} & " + " & ".join(
+        r"\multicolumn{1}{l}{" + (", ".join(f"{k} ({n})" for k, n in sorted((S[f] or {}).get("chosen", {}).items(), key=lambda x: -x[1]) if n)
+                                  .replace("_", r"\_") or "--") + "}" for f, _ in fam) + r" \\")
+    L.append(r"\midrule")
+    chains = [("con_all", "round 8"), (R12, "round 12 (SCA first stage)"), ("r13_bcubed", "round 13, first stage chosen on dev"),
+              ("r13_words", "round 13, chosen by dev words right"), ("r13_fixed_slot", "round 13, slot-trained first stage"),
+              ("r13_fixed_slot_is", r"\quad same, in-sample CRF / PMI")]
+    for key, m in (("b3f", r"chain, B$^3$F"), ("words", "chain, words right")):
+        for i, (t, s) in enumerate(chains):
+            if any(C[t].values()):
+                row(m if i == 0 else "", s, lambda f, t=t, key=key: cell((C[t][f] or {}).get(key)))
+        L.append(r"\midrule")
+    row("", "gold sets, words right", lambda f: cell(next((c[f]["gold_words"] for c in C.values() if c[f]), None)))
+    L += [r"\bottomrule", r"\end{tabular}"]
+    p = ROOT / path
+    p.write_text("\n".join(L) + "\n", encoding="utf-8")
+    print("wrote", p.relative_to(ROOT))
 
 
 if __name__ == "__main__":

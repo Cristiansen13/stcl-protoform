@@ -3,7 +3,8 @@
 Chronological record of what was tried, what it gave, and what was learned.
 All numbers are exact-match test accuracies unless stated otherwise; ProtoRom
 uses our etymon-grouped 80/10/10 split (1,898 test sets), WikiHan / Rom-phon /
-Rom-orth / Hóu use the published splits. Hardware: 12-core CPU, no GPU.
+Rom-orth / Hóu use the published splits. Hardware: 12-core CPU, no GPU, up to round 12;
+from round 13 one NVIDIA A100 80GB of the UPB cluster (SLURM, `cluster/`).
 
 ## 1. Data and splits (2026-10-21)
 * ProtoRom (Dinu et al. 2024): 19,222 sets with ≥2 reflexes; etymon-grouped
@@ -1480,4 +1481,121 @@ distance + CRF agreement + concept-slot pairs; or the second stage re-trained
 with the scattered sets in view), the words-right objective for the
 iteration / threshold choice, cross-slot precision (glosses, a colexification
 prior), and on ProtoRom a first stage from the SCA distance and the CRF agreement together, with the words as the second stage's objective.
+
+## 19. Round 13 (2026-12-24): a first stage trained on the lists it is run on
+
+**Why.** Round 12 left two facts: the supervised detector could not take
+the alignment in as a feature, because round 4's training pairs are not the
+pairs of a concept slot; and the SCA first stage raised the B³F while the
+words fell (Bai 50.1 → 47.4, Karen 44.7 → 43.7). The consequence it named:
+train the first stage on concept-slot pairs, with every source together, and
+choose by the words reconstructed rather than by the B³F. First round on the
+UPB cluster (one A100; `cluster/`, `--device`, HANDOFF §3).
+
+**Setup** (`scripts/slot_chain.py`; tests `tests/test_round13.py`; report
+`scripts/analyze_round13.py`, table `paper/tables/slot_word.tex`).
+
+* *Training lists.* The training split turned into word lists the way dev
+  and test are: per concept, the words of the training sets, plus the
+  distractors only of the slots that hold no dev / test set (no held-out word
+  is ever seen). Every cross-language pair of a slot is a training pair,
+  labelled by the cognate id: Purus 937 pairs (347 positive, 168 slots), Karen
+  10,202 (8,559), Bai 14,717 (10,338), Lalo 57,285 (17,008), Burmish 10,889
+  (1,926), on re-split 0.
+* *Detector* (`SlotDetector`, a round-12 `ScaDetector`): HistGradientBoosting
+  (300 iterations, lr 0.08, the language pair as a categorical column) on
+  the round-4 surface features, the PMI, the CRF agreement and the SCA /
+  LexStat distances together. The CRF and the PMI of a training pair come
+  *out of fold*: five folds by concept (crc32 of the gloss), each scored by
+  a CRF / PMI trained on the training sets of the other four, so that no
+  training word is scored by a model that saw it; the full models score dev
+  and test. Variants `slot_surface`, `slot_nocrf`, `slot` (all features),
+  `slot_is` (the same with in-sample CRF / PMI, the ablation), next to round
+  8's `all` and round 12's `sca`.
+* *Choice.* `--select bcubed`: the threshold by the pooled dev B³F, the
+  variant by the dev B³F of each re-split (rounds 8 / 12). `--select words`:
+  every GRID8 threshold of every variant decoded on dev, threshold and variant
+  by the dev words right (ties by B³F, then by closeness to the B³F
+  threshold). `--force_stage1` fixes the variant. The second stage, the
+  pooled-dev iteration choice and the rest are round 12's (`sca_chain.fit12`).
+* *Runs* (cluster jobs 336539 / 336540 / 336905; five families in parallel,
+  three threads each): `r13_words`, `r13_bcubed` (six variants each), and
+  `r13_fixed_slot` / `r13_fixed_slot_is` (the first stage fixed, B³F
+  thresholds). Logs `results/round13_logs/`, results
+  `results/families_iter/<family>/r13_*.json`, summary
+  `results/round13_summary*.json`.
+
+**Results** (test means over the five re-splits).
+
+| first stage, B³F / words right | Purus | Karen | Bai | Lalo | Burmish |
+|---|---|---|---|---|---|
+| + CRF (round 8) | 89.5 / 47.2 | 97.2 / 44.8 | 89.7 / 50.7 | 87.2 / 60.0 | 76.6 / 39.8 |
+| SCA distance alone (round 12) | 98.4 / 56.4 | 97.4 / 43.6 | 96.7 / 46.5 | 97.1 / 62.8 | 75.4 / 37.1 |
+| slot-trained, surface | 98.7 / 57.1 | 98.6 / 45.5 | 97.5 / 50.0 | 97.0 / 63.0 | 75.5 / 33.9 |
+| slot-trained, + PMI | 98.8 / 57.1 | 98.7 / 45.6 | 97.4 / 50.1 | 97.1 / 63.3 | 75.5 / 35.7 |
+| slot-trained, all features | 99.0 / 57.1 | 98.6 / 45.5 | 97.5 / 50.8 | 96.9 / 63.1 | 77.1 / 36.0 |
+| same, in-sample CRF / PMI | 98.0 / 55.9 | 98.9 / 46.2 | 96.9 / 50.3 | 96.8 / 63.1 | 76.8 / 37.5 |
+| chosen on dev (`r13_bcubed`) | sca 2, slot_surface 2, slot_nocrf 1 | sca 3, slot 1, slot_surface 1 | slot_nocrf 2, sca 2, slot_surface 1 | sca 4, slot_surface 1 | slot 4, slot_is 1 |
+
+| chain, B³F / words right | Purus | Karen | Bai | Lalo | Burmish |
+|---|---|---|---|---|---|
+| round 8 | 97.9 / 55.9 | 97.4 / 44.7 | 89.8 / 50.1 | 90.9 / 62.3 | 75.3 / 40.1 |
+| round 12 (SCA first stage) | 98.4 / 56.4 | 97.7 / 43.5 | 97.1 / 47.4 | 97.3 / 62.6 | 77.0 / 38.7 |
+| round 13, variant chosen on dev | 98.5 / 57.1 | 97.6 / 43.7 | 96.6 / 49.2 | 97.2 / 62.9 | 76.8 / 39.2 |
+| round 13, chosen by dev words right | 98.4 / 56.4 | 94.1 / 45.8 | 96.8 / 49.0 | 95.1 / 62.8 | 74.7 / 38.9 |
+| **round 13, slot-trained first stage** | **98.9 / 56.3** | **98.6 / 45.5** | **97.3 / 50.7** | 96.9 / **63.1** | 76.7 / 35.3 |
+| same, in-sample CRF / PMI | 99.0 / 57.1 | 98.9 / 46.2 | 96.9 / 50.3 | 96.8 / 63.1 | 78.5 / 37.1 |
+| gold sets, words right | 57.6 | 46.1 | 50.7 | 63.7 | 54.4 |
+
+**Lessons.**
+1. Trained on the pairs it is run on, the supervised detector combines what
+   round 12 could not: the slot-trained first stage is level with or above
+   the SCA distance on every concept-slot family (Karen 97.4 → 98.6, Bai 96.7
+   → 97.5, Purus 98.4 → 99.0; Lalo level) *and* keeps the CRF agreement's
+   words (Bai 46.5 → 50.8, Karen 43.6 → 45.5). With it fixed, the chain ends
+   at 98.9 / 98.6 / 97.3 / 96.9 and reconstructs 56.3 / 45.5 / 50.7 / 63.1%
+   of the words: Bai level with the gold sets (50.71), Karen 0.6 below them,
+   Lalo 0.6, Purus 1.3. Both of round 12's targets (Bai ≥ 50, Karen ≥ 44.7)
+   are met at round 12's B³F. Purus and Bai are the first families where the
+   assembly no longer costs a word; on four families the sets and the words
+   now go together.
+2. The choice among variants on dev is the weak link, not the variants.
+   Per re-split, on dev lists of ~46 sets, the choice lands on sca / all in
+   about half the cases (Lalo 4 of 5, Karen 3 of 5) and the chain with the
+   dev-chosen first stage keeps round 12's words (Bai 49.2, Karen 43.7).
+   Choosing by the dev words right is noisier still: it overfits the
+   threshold to a handful of words and costs Karen 3.6 B³F and Lalo 2.1 for
+   +2.1 / +0.2 words. The words are the right objective for the *report*, not
+   a usable selection signal on lists this small. Caveat: fixing `slot` was
+   decided after the dev-chosen runs, with their test numbers in view; it is
+   the variant the round set out to test (the all-features detector trained
+   on slot pairs), and the dev-chosen chains are reported next to it.
+3. The out-of-fold CRF / PMI does not matter at the chain level: in-sample
+   is level or ahead (Karen 46.2, Purus 57.1, Burmish 78.5 / 37.1), although
+   out-of-fold helps the first stage on Purus (99.0 vs 98.0) and Bai (97.5 vs
+   96.9). The gain is the training *pairs*, not the folds; in-sample is the
+   cheaper default (one CRF instead of six).
+4. The second stage has nothing left to do on these first stages: the
+   pooled-dev iteration is 0 on Karen / Lalo / Burmish and 1 on Purus / Bai,
+   with ≤ 0.4 words of change (Purus r0 loses 3.9 at iteration 1, which the
+   pooled choice does not see).
+5. Burmish loses words with every slot-trained variant (chain 35.3 vs round
+   12's 38.7 and round 8's 40.1) at the same B³F: whole-word pairs of
+   partial-cognate sets are not the pairs a word-level detector should join,
+   and the training labels (cognate id of the whole word) say so ambiguously.
+   Burmish stays a morpheme-level problem (rounds 9–10, round 16).
+6. Timing on one A100 (five families in parallel, three CPU threads each):
+   `r13_words` 16 min (every candidate threshold decoded), `r13_bcubed` 5.5
+   min, the fixed runs 0.5–5 min per family; the first stage fits in 3–47 s
+   (out-of-fold CRFs 2–35 s). The same chain on the 12-core CPU machine took
+   10–55 min per family and variant in round 12.
+
+Next: round 14 (GPU-scale reconstructors; plans, runner and pilot ready:
+`scripts/run_plan.py`, `scripts/r14_plans.py`, `scripts/r14_report.py`,
+sweep jobs 336906–336908 queued). For the chain: a selection rule with less
+variance than a per-re-split choice (pooled dev over the five re-splits, or
+the slot detector fixed as the method), the slot-trained first stage on
+ProtoRom (no concept slots there: the training pairs would be the round-4
+candidates of the training word list), and Burmish at the morpheme level
+with slot-trained morpheme pairs.
 

@@ -104,6 +104,15 @@ CLI and the demo with a round-trip check; the feedback file of the demo (item
   with scattered sets in view), the words right as the objective of the
   threshold and iteration choices, then cross-slot precision (a gloss per
   morpheme, a colexification prior from CLICS).
+  Round 13 (`scripts/slot_chain.py`, EXPERIMENT_LOG section 19) trained the
+  first stage on the concept-slot pairs of the training lists with every
+  feature: SCA's B³F and the CRF agreement's words together, and the chain
+  reconstructs as many Bai words from the raw lists as from the gold sets
+  (50.7%), within 0.6–1.3 on Purus / Karen / Lalo. Open: a selection rule with
+  less variance than a per-re-split choice on ~46-set dev lists (the words
+  objective overfits them), the slot-trained first stage on ProtoRom (no
+  concept slots: train on the round-4 candidates of the training word list),
+  slot-trained morpheme pairs for Burmish.
 * **Cognate detection with the neural reconstructors**: the CRF-agreement
   feature is the strongest one; the GRU ensemble's reconstruction of a single
   word (the single-reflex rows are in its training data) should be stronger

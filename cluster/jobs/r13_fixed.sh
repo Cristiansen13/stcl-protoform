@@ -6,7 +6,7 @@ mkdir -p results/round13_logs
 python -X utf8 -c "import lingpy"
 for f in purus karen bai lalo burmish; do
     ( for v in slot slot_is; do
-        python -X utf8 scripts/slot_chain.py --family $f --stage1 $v --force_stage1 $v --select bcubed --threads 3 \
+        python -X utf8 scripts/slot_chain.py --family $f --stage1 all,$v --force_stage1 $v --select bcubed --threads 3 \
             --tag r13_fixed_$v > results/round13_logs/r13_fixed_${v}_$f.txt 2>&1
       done ) &
 done

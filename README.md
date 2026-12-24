@@ -148,6 +148,9 @@ python scripts/sca_chain.py --family lalo --level word --stage2 none            
 python scripts/sca_chain.py --family burmish,karen --level morpheme                        # ... the round-10 chain with the distances between morphemes
 python scripts/sca_chain.py --protorom                                                     # ... the round-4 detector on ProtoRom with the SCA distance
 python scripts/sca_chain.py --family bai --level word --stage1 all,sca --force_stage1 sca --stage2 dist_all   # ... the round-8 detector's probability restored in the second stage
+python scripts/slot_chain.py --family bai --stage1 all,slot --force_stage1 slot --select bcubed --tag r13_fixed_slot   # round 13: the slot-trained first stage (the method)
+python scripts/slot_chain.py --family bai --select bcubed                                  # ... six first-stage variants chosen on dev (r13_bcubed); --select words: by dev words right
+python scripts/analyze_round13.py --tags r13_bcubed,r13_fixed_slot,r13_fixed_slot_is --tex   # ... the comparison with round 12 and paper/tables/slot_word.tex
 python scripts/sca_chain.py --family bai --level word --stage1 all,all_cs,surface_sca_cs,all_sca_cs,sca --max_iter 0 --tag sca_word_cs1   # ... first stages with concept-slot negatives
 python scripts/sca_chain.py --protorom_assemble && python scripts/reassemble_cognates.py --dev --test --nbest 5 --doublets --iter protorom_iter_sca --pairs _sca --threshold 0.8 --tag _sca_nb5_dbl   # ... the round-7 second stage on the SCA assembly of ProtoRom
 python scripts/analyze_sca_chain.py --family purus,karen,bai,lalo,burmish                   # ... why the words do not follow the B-cubed F (set kinds, paired words)
@@ -302,6 +305,24 @@ python scripts/analyze_families.py && python scripts/analyze_round4.py
   forced SCA first stage reconstructs 46.1% of the Burmish morphemes (round 10:
   44.6). ProtoRom: the SCA distance alone is the better first stage by B³F (80.9 vs 77.1) and not by the words, and the round-7 second stage run on it ends where it ended (90.8 vs 91.0 B³F, 73.0 vs 73.4% of the words). Tables `paper/tables/sca_word.tex`,
   `sca_morpheme.tex`, `sca_protorom.tex`.
+* **A first stage trained on the lists it is run on** (round 13,
+  `scripts/slot_chain.py`, `--select {bcubed,words}`, `--force_stage1`;
+  report `scripts/analyze_round13.py`; tests `tests/test_round13.py`; run on
+  the UPB cluster, `cluster/jobs/r13_*.sh`): the training split turned into
+  concept-slot word lists like dev and test, every cross-language pair of a
+  slot a training pair, one classifier on the surface features, PMI, CRF
+  agreement and SCA / LexStat distances (CRF / PMI out of fold by concept).
+  As good as the SCA distance by B³F and as the CRF agreement by the words;
+  with it fixed the chain ends at 98.9 / 98.6 / 97.3 / 96.9 on Purus / Karen
+  / Bai / Lalo and reconstructs 56.3 / 45.5 / **50.7** / 63.1% of the words
+  (gold sets 57.6 / 46.1 / 50.7 / 63.7). The per-re-split choice among
+  variants on the small dev lists does not find it (by B³F or by the words);
+  the out-of-fold features do not matter; Burmish loses words (35.3). Table
+  `paper/tables/slot_word.tex`.
+* **GPU runs** (`cluster/`, HANDOFF §3): `--device`, SLURM scripts for the UPB
+  cluster, `scripts/run_plan.py` (TSV plans of trainings, several at a time
+  on one GPU, resumable across 12-h jobs), round-14 plans and report
+  (`scripts/r14_plans.py`, `scripts/r14_report.py`).
 * **Packaging**: `pip install -e .[web]` gives the console scripts `protorec`
   (CLI), `protorec-train` and `protorec-web`.
 

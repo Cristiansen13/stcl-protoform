@@ -1,0 +1,37 @@
+\begin{tabular}{llrrrrr}
+\toprule
+measure & system & Purus & Karen & Bai & Lalo & Burmish \\
+\midrule
+first stage, B$^3$F & + CRF (round 8) & 89.5 & 97.2 & 89.7 & 87.2 & 76.6 \\
+ & SCA distance alone (round 12) & 98.4 & 97.4 & 96.7 & 97.1 & 75.4 \\
+ & slot-trained, surface & 98.7 & 98.6 & 97.5 & 97.0 & 75.5 \\
+ & slot-trained, + PMI & 98.8 & 98.7 & 97.4 & 97.1 & 75.5 \\
+ & slot-trained, + PMI + CRF + distances & 99.0 & 98.6 & 97.5 & 96.9 & 77.1 \\
+ & \quad same, in-sample CRF / PMI & 98.0 & 98.9 & 96.9 & 96.8 & 76.8 \\
+\midrule
+first stage, words right & + CRF (round 8) & 47.2 & 44.8 & 50.7 & 60.0 & 39.8 \\
+ & SCA distance alone (round 12) & 56.4 & 43.6 & 46.5 & 62.8 & 37.1 \\
+ & slot-trained, surface & 57.1 & 45.5 & 50.0 & 63.0 & 33.9 \\
+ & slot-trained, + PMI & 57.1 & 45.6 & 50.1 & 63.3 & 35.7 \\
+ & slot-trained, + PMI + CRF + distances & 57.1 & 45.5 & 50.8 & 63.1 & 36.0 \\
+ & \quad same, in-sample CRF / PMI & 55.9 & 46.2 & 50.3 & 63.1 & 37.5 \\
+\midrule
+\multicolumn{2}{l}{chosen on dev (re-splits)} & \multicolumn{1}{l}{sca (2), slot\_surface (2), slot\_nocrf (1)} & \multicolumn{1}{l}{sca (3), slot (1), slot\_surface (1)} & \multicolumn{1}{l}{slot\_nocrf (2), sca (2), slot\_surface (1)} & \multicolumn{1}{l}{sca (4), slot\_surface (1)} & \multicolumn{1}{l}{slot (4), slot\_is (1)} \\
+\midrule
+chain, B$^3$F & round 8 & 97.9 & 97.4 & 89.8 & 90.9 & 75.3 \\
+ & round 12 (SCA first stage) & 98.4 & 97.7 & 97.1 & 97.3 & 77.0 \\
+ & round 13, first stage chosen on dev & 98.5 & 97.6 & 96.6 & 97.2 & 76.8 \\
+ & round 13, chosen by dev words right & 98.4 & 94.1 & 96.8 & 95.1 & 74.7 \\
+ & round 13, slot-trained first stage & 98.9 & 98.6 & 97.3 & 96.9 & 76.7 \\
+ & \quad same, in-sample CRF / PMI & 99.0 & 98.9 & 96.9 & 96.8 & 78.5 \\
+\midrule
+chain, words right & round 8 & 55.9 & 44.7 & 50.1 & 62.3 & 40.1 \\
+ & round 12 (SCA first stage) & 56.4 & 43.5 & 47.4 & 62.6 & 38.7 \\
+ & round 13, first stage chosen on dev & 57.1 & 43.7 & 49.2 & 62.9 & 39.2 \\
+ & round 13, chosen by dev words right & 56.4 & 45.8 & 49.0 & 62.8 & 38.9 \\
+ & round 13, slot-trained first stage & 56.3 & 45.5 & 50.7 & 63.1 & 35.3 \\
+ & \quad same, in-sample CRF / PMI & 57.1 & 46.2 & 50.3 & 63.1 & 37.1 \\
+\midrule
+ & gold sets, words right & 57.6 & 46.1 & 50.7 & 63.7 & 54.4 \\
+\bottomrule
+\end{tabular}

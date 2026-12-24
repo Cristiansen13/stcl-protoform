@@ -382,7 +382,16 @@ transformer -> kʰwen\cjk{上} \quad (= Baxter \& Sagart's reading of \cjk{犬} 
 \end{itemize}
 \end{frame}
 
-\begin{frame}{Conclusions: rounds 4--12 and what comes next}
+\begin{frame}{Round 13: a first stage trained on the lists it is run on}
+\begin{itemize}\footnotesize
+  \item The consequence of round 12: the training split turned into word lists like dev / test (training sets by concept + distractors of slots without held-out sets); \textbf{every cross-language pair of a slot is a training pair} (937 on Purus to 57k on Lalo); one classifier on surface + PMI + CRF agreement + SCA / LexStat distances; CRF / PMI out of fold (5 folds by concept). First round on the cluster: one A100, the chain in minutes.
+  \item \textbf{First stage}: level with or above the SCA distance (Purus 99.0, Karen \textbf{98.6}, Bai \textbf{97.5}, Lalo 96.9) \emph{and} the words of the CRF agreement (Bai 46.5 $\to$ \textbf{50.8}, Karen 43.6 $\to$ 45.5).
+  \item \textbf{Chain} with it: 98.9 / 98.6 / 97.3 / 96.9 B$^3$F, words \textbf{56.3 / 45.5 / 50.7 / 63.1\%} vs 57.6 / 46.1 / 50.7 / 63.7 from the gold sets: on Bai the assembly costs no word, elsewhere $\le$ 1.3. Both round-12 targets (Bai $\ge$ 50, Karen $\ge$ 44.7) met at round-12 B$^3$F.
+  \item \textbf{The choice is the weak link}: per re-split on $\sim$46-set dev lists it falls on SCA / round 8 half the time (chain words Bai 49.2, Karen 43.7); by dev words right it is noisier (Karen $-$3.6 B$^3$F). Out-of-fold features: no effect on the chain; the gain is the pairs. Burmish (partial sets) loses words (35.3 vs 38.7): a morpheme-level problem.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Conclusions: rounds 4--13 and what comes next}
 \begin{itemize}\scriptsize
   \item Round 4, beyond the pipeline: rule books of sound laws explain the reconstructions and predict the errors; reflex prediction closes the loop in the demo; cognate detection from word lists at B$^3$F 77.5 with reconstruction agreement as the decisive feature; end-to-end 67\% of the words (80\% from gold sets); five more families: the pipeline matches the published SVM on three of five.
   \item Round 5, the loop closed (split what the reconstruction cannot derive, merge what agrees; two iterations, nothing retrained): assembly B$^3$F 77.5 $\to$ 85.3, exact groups 52 $\to$ 64\%, word accuracy 67.0 $\to$ 70.5\%.
@@ -390,8 +399,9 @@ transformer -> kʰwen\cjk{上} \quad (= Baxter \& Sagart's reading of \cjk{犬} 
   \item Round 7, the missing pairs read: two thirds are \emph{doublets} (two forms of one language), which one word per language can never hold; same-language pairs scored by the same second stage and admitted through a tuned gate: B$^3$F 87.8 $\to$ \textbf{91.0}, exact groups 71 $\to$ \textbf{77\%}, pair F$_1$ 82.2; word accuracy 73.4\%.
   \item Round 8, the second stage on the five List families (the distractors of every concept slot in the lists, the cognate id as the gold group): with the concept block the first stage alone reaches B$^3$F 87--97 on four families, the second stage adds up to 4 points (Lalo 87.1 $\to$ \textbf{90.9}, Purus 95.7 $\to$ \textbf{97.9}) and the words from the raw lists are within 0.6--1.7 points of the gold sets; without the block the set-level features are worth 5--14 points but do not replace it; Burmish's partial cognate sets are the limit.
   \item Rounds 9--10, the morpheme as the unit on Burmish: candidates that follow the morphemes find the pairs (recall 46 $\to$ 95\%) but nothing scores them; 14 label-free pair features then lift Burmish to B$^3$F \textbf{79.9} (round-8 chain 73.4), cross-slot F$_1$ 27 $\to$ 42, and repair Karen (85 $\to$ 97); what is left is cross-slot precision.
-  \item Rounds 11--12, the LingPy baselines and SCA inside the chain: level with LexStat on Purus / Karen, SCA 4--6 points ahead on Bai / Lalo; the SCA distance under the one-per-language clustering is then the best first stage (Bai 89.7 $\to$ 96.7, Lalo 87.1 $\to$ 97.1, ProtoRom 77.1 $\to$ 80.9), the chain ends at 97--98 on four families, but the words reconstructed do not follow (SCA splits the divergent regular sets the CRF agreement joins) and the supervised detector cannot combine the two; on ProtoRom the second stage ends where it ended (90.8 vs 91.0).
-  \item Next (ROADMAP.md): the reconstruction of partial sets, a doublet model of its own (regularity, Latin-likeness), a first stage trained on the lists it is run on (SCA with the CRF agreement), cross-slot precision (glosses, a colexification prior), GPU-scale training, DPD on RoBoCoP's unlabelled sets, phonetic ProtoRom, active learning in the demo.
+  \item Rounds 11--12, LingPy on the same lists and SCA inside the chain: the SCA distance under the one-per-language clustering is the best first stage (Bai 89.7 $\to$ 96.7, Lalo 87.1 $\to$ 97.1, ProtoRom 77.1 $\to$ 80.9), the chain 97--98 on four families, but the words do not follow (SCA splits the divergent regular sets the CRF agreement joins).
+  \item Round 13, the first stage trained on slot pairs with every feature: SCA's B$^3$F and the CRF agreement's words; Bai as many words from raw lists as from gold sets (50.7\%), others within 0.6--1.3; per-re-split dev selection cannot find it.
+  \item Next (ROADMAP.md): the reconstruction of partial sets, a doublet model of its own (regularity, Latin-likeness), cross-slot precision (glosses, a colexification prior), GPU-scale training, DPD on RoBoCoP's unlabelled sets, phonetic ProtoRom, active learning in the demo.
 \end{itemize}
 \centering
 Code, data splits, logs and predictions: \texttt{src/protorec}, \texttt{scripts/}, \texttt{results/}

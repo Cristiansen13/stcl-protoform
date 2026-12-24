@@ -31,7 +31,9 @@ ARCH = {  # name -> protorec.train arguments
 FAMILIES = ["purus", "karen", "bai", "lalo", "burmish"]
 # dataset -> (extra arguments: the best data recipe of rounds 1-4, batch sizes, epochs, patience)
 DATA = {
-    "protorom_raw": ("--augment 0.3 --extra_train protorom_single_raw", (8, 32), 200, 30),
+    # batch 16, not 8: the pilot (job 336554, 4 runs in parallel) measured 136-164 s/epoch for the GRUs at batch 8,
+    # 7.6-9.1 h per 200 epochs; batch 16 halves that. 15k+ training rows: patience 20 is enough.
+    "protorom_raw": ("--augment 0.3 --extra_train protorom_single_raw", (16, 32), 200, 20),
     "wikihan": ("", (8, 32), 200, 30),
     "romphon": ("", (8, 32), 200, 30),
     "romorth": ("", (8, 32), 200, 30),
@@ -40,6 +42,14 @@ DATA = {
 }
 GROUPS = {"protorom": ["protorom_raw"], "sinitic_rom": ["wikihan", "romphon", "romorth", "hou"],
           "families": [f"{f}_r0" for f in FAMILIES]}
+
+
+# longest first, so that the slow runs start at the beginning of a job (pilot: GRU >> Transformer, small batch >> large)
+COST = {"g512": 6, "g256": 5, "g128": 4, "t512": 3, "t256": 2, "t128": 1}
+
+
+def ordered(ds: str, batches) -> list[tuple[str, int]]:
+    return sorted(((a, b) for a in ARCH for b in batches), key=lambda ab: (ab[1], -COST[ab[0]]))
 
 
 def line(ds: str, arch: str, batch: int, seed: int, epochs: int, patience: int, extra: str, tag: str = "") -> str:
@@ -67,7 +77,7 @@ def sweep():
         lines = []
         for ds in dss:
             extra, batches, ep, pat = DATA[ds]
-            lines += [line(ds, a, b, 0, ep, pat, extra) for a in ARCH for b in batches]
+            lines += [line(ds, a, b, 0, ep, pat, extra) for a, b in ordered(ds, batches)]
         write(f"r14a_{g}", lines, f"round 14a sweep, {g}: seed 0, dev-selected")
 
 

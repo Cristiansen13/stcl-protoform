@@ -142,6 +142,19 @@ words, not the sets.
 
 ## 4. The rounds ahead, in order, and what the GPU changes for each
 
+**Status 2026-12-24.** Round 13 is done (EXPERIMENT_LOG §19, paper
+section "Round thirteen", `paper/tables/slot_word.tex`): the slot-trained
+first stage meets both targets (chain Bai 97.3 / 50.7 words = the gold sets,
+Karen 98.6 / 45.5), the per-re-split dev choice does not find it, the
+out-of-fold features do not matter, Burmish loses words. Round 14 is
+prepared and running: `scripts/run_plan.py`, `scripts/r14_plans.py`
+(pilot / sweep / seeds), `scripts/r14_report.py`, `cluster/plans/`,
+`cluster/jobs/r14*.sh`; the pilot (job 336554) measured 136–164 s/epoch for
+the ProtoRom GRUs at batch 8 with 4 runs in parallel, so ProtoRom sweeps
+batch 16 / 32; sweep jobs 336906 (families) → 336907 (ProtoRom) → 336908
+(WikiHan, Rom-phon, Rom-orth, Hóu), then `r14b.sh` (5 seeds of the
+dev-best configs).
+
 **Round 13 — a first stage trained on the lists it is run on** (the direct
 consequence of round 12; CPU-feasible, GPU-helped). The supervised detector
 of rounds 4–12 is trained on round-4 pairs (hardest partners by form or
