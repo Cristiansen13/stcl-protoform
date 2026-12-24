@@ -16,5 +16,5 @@ tar -xzf "$bundle" -C stcl
 find stcl/cluster stcl/scripts -type f \( -name '*.sh' -o -name '*.sbatch' \) -exec sed -i 's/\r$//' {} +
 rm -f "$bundle"
 du -sh stcl
-du -sh "$HOME"
+du -sh "$HOME" 2>/dev/null || true  # unreadable dirs make du exit 1
 echo "=== unpacked $bundle into ~/stcl ==="
