@@ -46,7 +46,9 @@ def chain(path: Path) -> dict | None:
             continue
         var[v] = {"b3f": mean([x["test"]["f"] for x in rows]),
                   "words": mean([x["test"].get("word_acc") for x in rows]),
-                  "words_at_b3f_thr": mean([x["test"].get("word_acc_at_bcubed_threshold") for x in rows]),
+                  # stored only where the words objective moved the threshold; elsewhere the two are the same
+                  "words_at_b3f_thr": mean([x["test"].get("word_acc_at_bcubed_threshold", x["test"].get("word_acc"))
+                                            for x in rows]),
                   "dev_words": mean([x["dev"].get("word_acc") for x in rows])}
     for r in rs:
         if r.get("stage1", {}).get("chosen"):
